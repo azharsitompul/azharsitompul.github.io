@@ -42,10 +42,7 @@ cd:{size:[2000,2228],pos:.5,rects:[[.62,.66,.32,.27]],tex:{},fs:`void main(){vec
 r4:{size:[2800,1811],pos:.5,cap:2800,part:.58,rects:[[0,0,1,.1],[.7,.03,.205,.5]],tex:{A:'r4.webp',M:'m4.png'},
  fs:`void main(){vec2 p=v*cs+co;float w=texture2D(M,p).g,a=ss(.02,.09,w)*ss(.004,.03,on);vec2 q=p-wind(p,w,.13,.8);gl_FragColor=vec4(texture2D(A,mix(p,q,step(.05,w)*texture2D(M,q).g)).rgb*a,a);}`},
 // the garden stands in front of the station: each crown moves from its trunk, the grass from the ground
-d4:{size:[1134,372],pos:.5,tex:{A:'d4.webp',B:'d4b.webp',N:'n_d4.png'},
- fs:`void main(){vec2 p=v*cs+co,P=p*vec2(1134.,372.);vec3 c=texture2D(A,p).rgb;
- if(on>.004&&P.y>140.&&P.y<322.5&&P.x>280.&&P.x<850.){float w=max(ss(258.,190.,P.y),ss(318.,288.,P.y)*ss(280.,292.,P.y)*.42);vec2 q=p-wind(p,w,.26,1.1);c=mix(texture2D(B,p).rgb,texture2D(A,q).rgb,texture2D(N,q).r);}
- gl_FragColor=vec4(c,1.);}`}
+d4:{sway:true,tex:{},A:'d4b',T:'d4t',N:'d4m',r:[716.67,394.44,2377.78,938.89],o:[258.346,131.449,598.000,196.000],z:0.4935,f:1.1,w:'max(ss(258.,190.,P.y),ss(318.,288.,P.y)*ss(280.,292.,P.y)*.42)'}
 };
 // A bird is drawn from its joints: shoulder, wrist and tip of both wings, turned in space, five moments of each beat laid over one another as the eye would see them.
 const BVS='attribute vec2 a;uniform vec4 box;uniform vec2 res;varying vec2 q;void main(){q=box.xy+a*box.zw;gl_Position=vec4(q/res*2.-1.,0.,1.);gl_Position.y*=-1.;}';
@@ -111,4 +108,4 @@ function alive(el,name,opt={}){
  o.dispose=()=>{clearTimeout(rz);ro.disconnect();io.disconnect();o.ready=false;o.gone=true;el.classList.remove('ready');cv.remove();if(ov)ov.remove();const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()};o.fit();return o}
 
 // the still picture under a plate is cropped exactly like its first frame, so nothing jumps when the plate takes over
-function stillFit(el){const sc=SCENES[el.dataset.s],z=1/(sc.z||1)*100,w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;el.style.backgroundSize=w/h>sc.size[0]/sc.size[1]?z.toFixed(3)+'% auto':'auto '+z.toFixed(3)+'%';el.style.backgroundPosition=`${(+(el.dataset.x||.5)*100).toFixed(1)}% ${((el.dataset.y?+el.dataset.y:sc.pos)*100).toFixed(1)}%`}
+function stillFit(el){const sc=SCENES[el.dataset.s];if(sc.sway)return;const z=1/(sc.z||1)*100,w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;el.style.backgroundSize=w/h>sc.size[0]/sc.size[1]?z.toFixed(3)+'% auto':'auto '+z.toFixed(3)+'%';el.style.backgroundPosition=`${(+(el.dataset.x||.5)*100).toFixed(1)}% ${((el.dataset.y?+el.dataset.y:sc.pos)*100).toFixed(1)}%`}

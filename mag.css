@@ -233,5 +233,15 @@ s.hs{height:14px;width:26px;background:#e4ebfb;border:1px solid var(--blue)}s.cn
 .brk svg{overflow:visible}
 
 /* the fold: the plan stands here as a plain picture until its drawing is ready */
-#secp{background:url(img/plan.webp) center/contain no-repeat}#secp canvas:not(#gcv){visibility:hidden}#secp.ready canvas:not(#gcv){visibility:visible}#secp.ready,#secp.nb{background-image:none!important}#ov{visibility:hidden}#secp.go #ov{visibility:visible}#secp.nb:not(.ready) #ov{visibility:hidden}#secp.ns:not(.ready){background-image:url(img/section_s.webp)!important}
+#secp{background:url(img/plan_s.webp) center/contain no-repeat}#secp canvas:not(#gcv){visibility:hidden}#secp.ready canvas:not(#gcv){visibility:visible}#secp.ready,#secp.nb{background-image:none!important}#ov{visibility:hidden}#secp.go #ov{visibility:visible}#secp.nb:not(.ready) #ov{visibility:hidden}#secp.ns:not(.ready){background-image:url(img/section_s.webp)!important}
 @media (max-width:820px),(max-aspect-ratio:1/1){#secp{background:url(img/plan_s.webp) -10.8% 50%/135% auto no-repeat}}
+
+/* drawings that the page draws itself: they lie over the still picture and come up in a breath */
+.vc{position:absolute;display:block;transition:opacity .22s}.vc.new{opacity:0}
+.sheet>.vz{opacity:0;transition:opacity .3s .28s}.sheet>.vz.on{opacity:1;transition:opacity .35s .5s}.sheet>.vz.new{opacity:0}
+.pop>.vc{border-radius:50%}
+.sw{position:absolute;inset:0;pointer-events:none}.sw.off canvas{opacity:0}
+.af{position:absolute;inset:0}.af>img{width:100%;height:100%;display:block}
+#lb .sheet>.vz,#lb .sheet>.v0{display:none}
+.stk .hr{position:absolute;inset:0;opacity:0;transition:opacity var(--dusk) ease-in-out}.stk .hr>img{opacity:1;transition:none}
+@media (prefers-reduced-motion:reduce){.stk .hr,.vc,.sheet>.vz{transition:none}}
