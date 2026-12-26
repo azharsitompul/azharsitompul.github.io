@@ -413,7 +413,9 @@ function layLine(){const w=document.documentElement.clientWidth,cs=getComputedSt
   else if(o.ct){ctTop=y0;ctGeo();const{P,marks}=ctPath(0);o.p.setAttribute('d','');o.top=r.top+off;o.n=P.L;o.at=tot;tot+=o.n;o.map=marks;y0=0;return}
   else d=`M${x} ${s}`;
   const base=len;
-  if(!nx){const ye=endY(),R=small?14:40*un;d+=`V${ye-R}Q${x} ${ye} ${x+R} ${ye}H${w+4}`;const v=ye-R-s;o.map=[[s,0],[ye-R,v],[ye+R,v+R*1.6+w-x-R]];len=v+R*1.6+w-x-R}
+  if(!nx){const ye=endY(),R=small?14:40*un,xr=w-m/2,L=$$('.co a',o.el).map(e=>e.getBoundingClientRect()),yc=(L[0].top+L.at(-1).bottom)/2-r.top,xe=Math.max(...L.map(q=>q.right))+(small?16:20*un),R2=Math.min(R,(xr-xe)*.6);
+   d+=`V${ye-R}Q${x} ${ye} ${x+R} ${ye}H${xr-R}Q${xr} ${ye} ${xr} ${ye+R}V${yc-R2}Q${xr} ${yc} ${xr-R2} ${yc}H${xe}`;const v=ye-R-s,h=xr-x+R*1.246,u=yc-R2-ye-R,z=xr-xe+R2*.623;
+   o.map=[[s,0],[ye-R,v],[ye+R,v+h],[yc-R2,v+h+u],[yc,v+h+u+z]];len=v+h+u+z}
   else if(Math.abs(xn-x)<2){d+=`V${H}`;o.map=[[s,base],[H,base+H-s]];len+=H-s;y0=0}
   else{const D=xn-x,sg=Math.sign(D),R=Math.min(Math.abs(D)*.45,small?14:40*un),yb=Math.max(s+R,o.el.classList.contains('sp0')?H*.5:o.cv?H+7*un:H-(small?20:g*1.15));d+=`V${yb-R}Q${x} ${yb} ${x+sg*R} ${yb}H${xn-sg*R}Q${xn} ${yb} ${xn} ${yb+R}`;const v=yb-R-s,h=Math.abs(D)-2*R+R*3.246;o.map=[[s,base],[yb-R,base+v],[yb+R,base+v+h]];len+=v+h;y0=yb+R-H}
   o.p.setAttribute('d',d);o.n=len;o.at=tot;tot+=len});LT=tot;drawLine(0,true)}
