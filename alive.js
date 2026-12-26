@@ -25,14 +25,14 @@ const flock=l=>l.map(([s,y,d,f,p],i)=>({s,y,d,f,p,i}));
 const DAY={body:[.95,.95,.94],top:[.86,.87,.89],low:[.54,.56,.60],a:.92},DUSK={body:[.62,.54,.53],top:[.44,.44,.54],low:[.24,.25,.35],a:.9};
 const S2=[[0,0,.381,.5873],[.874,.1498,.126,.4343]],W2=[2070,1920];
 const SCENES={
-r1:{size:[2048,1899],pos:.62,z:.955,part:.67,rects:[[.97,.2708,.03,.3808],[.76,.4261,.18,.2309],[0,.4315,.048,.1143]],tex:{A:'v1.webp',M:'m1.png'},fs:TREE('.26','1.'),ink:[DAY],
+r1:{size:[2048,1899],pos:.62,part:.67,rects:[[.97,.2708,.03,.3808],[.76,.4261,.18,.2309],[0,.4315,.048,.1143]],tex:{A:'v1.webp',M:'m1.png'},fs:TREE('.26','1.'),ink:[DAY],
  birds:flock([[.052,.13,1,0,.30],[.043,.19,1,0,.24],[.047,.09,1,0,.17],[.036,.24,1,0,.36],[.078,.30,1,1,.78],[.030,.06,-1,0,.70],[.034,.10,-1,0,.62],[.064,.20,-1,1,.12]])},
-r2:{size:W2,pos:.66,z:.955,part:.6,rects:S2,tex:{A:'v2.webp',M:'m2.png'},fs:TREE('.42','.85'),ink:[DAY],
+r2:{size:W2,pos:.66,part:.6,rects:S2,tex:{A:'v2.webp',M:'m2.png'},fs:TREE('.42','.85'),ink:[DAY],
  birds:flock([[.060,.10,-1,0,.36],[.036,.15,-1,0,.45],[.055,.07,-1,0,.60],[.033,.21,-1,0,.52],[.082,.27,-1,1,.95],[.040,.17,1,0,.42],[.034,.12,1,0,.33],[.070,.34,1,1,.88]])},
-ev:{size:W2,pos:.66,z:.955,part:.6,rects:S2,tex:{A:'v2.webp',M:'m2.png',B:'v2e.webp'},fs:TREE('.42','.85',1),ink:[DAY,DUSK],
+ev:{size:W2,pos:.66,part:.6,rects:S2,tex:{A:'v2.webp',M:'m2.png',B:'v2e.webp'},fs:TREE('.42','.85',1),ink:[DAY,DUSK],
  birds:flock([[.058,.07,-1,0,.36],[.036,.12,-1,0,.46],[.052,.04,-1,0,.60],[.074,.13,-1,1,.92],[.038,.10,1,0,.40],[.062,.17,1,1,.05]])},
-st:{size:W2,pos:.66,z:.955,part:.6,rects:S2,tex:{A:'v2s.webp',M:'m2.png'},fs:TREE('.42','1.6')},
-r3:{size:W2,pos:.8,z:.955,part:.54,rects:[[0,.1412,.34,.3879]],tex:{A:'v3.webp',M:'m3.png'},fs:TREE('.32','1.3')},
+st:{size:W2,pos:.66,part:.6,rects:S2,tex:{A:'v2s.webp',M:'m2.png'},fs:TREE('.42','1.6')},
+r3:{size:W2,pos:.8,part:.54,rects:[[0,.1412,.34,.3879]],tex:{A:'v3.webp',M:'m3.png'},fs:TREE('.32','1.3')},
 dr:{size:[753,493],pos:.5,part:.41,rects:[[.548,0,.452,.3914]],tex:{A:'rdrop.webp',M:'m6.png'},fs:TREE('.42','1.1')},
 ct:{size:[2000,2226],pos:.5,part:.74,rects:[[.336,.3073,.404,.4124]],tex:{A:'rcourt.webp',M:'m5.png'},fs:TREE('.26','.9')},
 // a candle on the table: its flame and the light around it are never quite still
