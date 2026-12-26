@@ -301,10 +301,22 @@ s.rx{height:14px;width:26px;background:#cddaf6;border:solid var(--blue);border-w
 @media (min-width:821px) and (min-aspect-ratio:1/1){.sp.open{--col:clamp(248px,max(calc(273*var(--u)),min(322px,27vw)),421px)}.sp.open>.tx{height:auto;min-height:calc(100vh - var(--foot) - var(--m) - var(--g)*1.5)}.sp.open>.pl{height:auto;min-height:calc(100vh - var(--foot) - var(--m) - var(--g))}
 .sp.open>.tx>.side{flex:1 1 calc(var(--col)*.85);min-height:calc(var(--col)*.85);max-height:calc(var(--col)*1.14);position:relative}.sp.open>.tx>.side svg{position:absolute;left:0;top:0;width:100%;height:100%;max-height:none}.k3 li{white-space:nowrap}}
 @media (min-width:821px) and (min-aspect-ratio:1/1) and (max-height:760px){.sp.open>.tx{font-size:12px;gap:.9em}.sp.open>.tx .key{grid-template-columns:auto auto;justify-content:start;column-gap:1.3em}.sp.open>.tx .key li{gap:.6em;white-space:nowrap}.sp.open>.tx .key s{width:24px}}
+/* the renders whole, at every window size: the picture takes the height of the window, the words the room beside it, in two columns where there is enough. Page 19 is a right-hand page: picture first, words along the blue line */
+.rt2 .pl .live{position:absolute;inset:0;background-size:cover;background-position:center}#p1>.pl{--ar:2048/1899}.wh2>.pl{--ar:2070/1920;aspect-ratio:var(--ar)!important}
+.c1,.c2{display:flex;flex-direction:column;gap:1.05em;min-width:0}.c1>*,.c2>*{margin-top:0;margin-bottom:0}.c1>p,.c2>p{text-wrap:pretty}.c2>.cap{font-size:1em;color:var(--ink)}
+@media (min-width:821px) and (min-aspect-ratio:1/1){
+.sp.wh2{--ph:calc((100vh - var(--foot) - var(--m) - var(--g))*1.0785);--col:clamp(248px,max(calc(273*var(--u)),min(322px,27vw)),421px);grid-template-columns:minmax(var(--col),1fr) minmax(0,var(--ph))}.sp.wh2.rt2{grid-template-columns:minmax(0,var(--ph)) minmax(var(--col),1fr)}
+.sp.wh2>.pl{height:auto;min-height:0;width:100%;align-self:start}
+.sp.wh2>.tx{height:auto;min-height:0;display:flex;flex-flow:row wrap;align-items:flex-start;align-content:flex-start;gap:1.4em calc(var(--g)*1.6);padding-right:calc(var(--g)*1.2)}.sp.wh2.rt2>.tx{padding:0 0 0 calc(var(--g)*.6)}
+.wh2 .c1,.wh2 .c2{flex:1 1 22em;max-width:421px}.wh2 .c2>.side{flex:none;margin-top:1em;min-height:0}.wh2 .c2>.side svg{width:100%;max-height:none;height:auto;overflow:visible}
+.sp.wh2>.tx{container:words/inline-size}@container words (max-width:44em){.wh2 .c2>.side svg{max-height:calc(var(--col)*.85)}}
+.rt2 .ev{grid-template-columns:1fr;gap:1.1em}.rt2 .ev button{text-align:left}}
+@media (max-width:820px),(max-aspect-ratio:1/1){.sp.wh2>.pl{height:auto}.sp.wh2>.tx{gap:1.05em}}
 /* page 21: the options beside each other, on small screens below each other as in the book */
 .opt{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:calc(20*var(--u));row-gap:calc(12*var(--u));align-content:start}.opt b{font-weight:500}.opt figure{margin:0;display:grid;gap:.7em;align-content:start;line-height:1.45}.opt svg{width:100%;height:auto;display:block}.opt figcaption b,.opt figcaption span,.oh b,.oh span{display:block}.opt span{color:var(--grey)}.opt .oh{grid-column:1/5;margin:0;line-height:1.45;min-height:2.9em}.opt .an{grid-column:5;grid-row:1/3;row-gap:0;border-left:1px dashed #b4b4b4;padding-left:calc(20*var(--u))}.opt .an .oh{grid-column:auto;margin-bottom:calc(12*var(--u))}.opt .an svg{margin-bottom:.7em}
 @media (max-width:820px),(max-aspect-ratio:1/1){.opt{grid-template-columns:1fr;row-gap:16px;margin-top:10px}.opt .oh,.opt .an{grid-column:1;grid-row:auto;min-height:0}.opt figure{grid-template-columns:min(110px,38%) 1fr;column-gap:14px}.opt svg{margin-top:1.2em}.opt .an{border-left:0;padding:14px 0 0;border-top:1px dashed #b4b4b4;row-gap:4px}.opt .an .oh{grid-column:1/3;min-height:0;margin:0}.opt .an svg{margin:.2em 0 0}}
 @media (prefers-reduced-motion:reduce){.stk .hr,.vc,.sheet .vz{transition:none}}
+.stk,.tt>.stk{flex:none;aspect-ratio:2700/1419.5;width:min(100%,calc((100vh - var(--foot) - var(--m) - var(--g)*2.5 - 6.5*var(--b))*1.902))}@media (max-width:820px),(max-aspect-ratio:1/1){.stk{flex:none}}
 /* contacts, on the profile page and at the end */
 .co a{text-decoration:underline 1px;text-decoration-color:#b5b5b5;text-underline-offset:.24em;transition:color .2s,text-decoration-color .2s}.co a:hover{color:var(--blue);text-decoration-color:currentColor}
 @media (max-width:820px),(max-aspect-ratio:1/1){.co a{display:inline-block;padding:.5em 0}}
