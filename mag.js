@@ -420,7 +420,7 @@ function layLine(){const w=document.documentElement.clientWidth,cs=getComputedSt
   else{const D=xn-x,sg=Math.sign(D),R=Math.min(Math.abs(D)*.45,small?14:40*un),yb=Math.max(s+R,o.el.classList.contains('sp0')?H*.5:o.cv?H+7*un:H-(small?20:g*1.15));d+=`V${yb-R}Q${x} ${yb} ${x+sg*R} ${yb}H${xn-sg*R}Q${xn} ${yb} ${xn} ${yb+R}`;const v=yb-R-s,h=Math.abs(D)-2*R+R*3.246;o.map=[[s,base],[yb-R,base+v],[yb+R,base+v+h]];len+=v+h;y0=yb+R-H}
   o.p.setAttribute('d',d);o.n=len;o.at=tot;tot+=len});LT=tot;drawLine(0,true)}
 const lenAt=y=>{let v=0;for(const o of ln){if(!o.n)continue;const t=y-o.top,q=o.map;if(t<q[0][0])break;v=o.at+q[0][1];for(let i=1;i<q.length;i++)if(t>q[i-1][0])v=o.at+mix(q[i-1][1],q[i][1],cl((t-q[i-1][0])/(q[i][0]-q[i-1][0]||1)))}return v};
-function drawLine(dt,all){const first=!still&&!small&&performance.now()-born<2100&&scrollY<40,to=first?0:lenAt(scrollY+innerHeight*(scrollY>maxY-4?1.2:.74));if(still||Math.abs(to-LS)>innerHeight*9)LS=to;else LS+=(to-LS)*Math.min(1,dt*5.5);
+function drawLine(dt,all){const first=!still&&performance.now()-born<(small?2280:2100)&&scrollY<40,to=first?0:lenAt(scrollY+innerHeight*(scrollY>maxY-4?1.2:.74));if(still||Math.abs(to-LS)>innerHeight*9)LS=to;else LS+=(to-LS)*Math.min(1,dt*5.5);
  for(const o of ln){if(!o.n)continue;const a=cl(LS-o.at,0,o.n);if(all||a!==o.a){const act=a>0&&a<o.n;if(act!==o.act){o.act=act;o.p.parentNode.classList.toggle('act',act)}o.a=a;if(o.ct)continue;o.p.style.strokeDasharray=a>=o.n?'none':`${a} ${o.n+60}`;o.p.style.visibility=a>0?'':'hidden'}}}
 
 /* ---------- mood: sheets of grey and black fade in behind a stretch of the page; nothing else changes colour ---------- */
