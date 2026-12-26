@@ -2,7 +2,10 @@
 'use strict';
 window.HY=423.6;window.PK=2.823;window.PX=-487.2;
 function sectionView(cv,small){
-const gl=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});if(!gl)return null;
+// a clear canvas, though every point of it gets painted: a browser takes a solid one for granted, and leaves what was there before standing under it whenever the graphics card is late with it (smears while scrolling)
+const gl=cv.getContext('webgl2',{antialias:false,alpha:true,premultipliedAlpha:true});if(!gl)return null;
+// a graphics card that drops the drawing: the still picture takes its place, and the drawing is set up again
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();o.ready=false;run=false;cv.parentNode.classList.remove('ready')},{once:true});cv.addEventListener('webglcontextrestored',()=>{o.back=true},{once:true});
 const VS=`#version 300 es
 in vec2 a;out vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
 // P: the whole plan, R: the part of it that the camera comes close to, Q: the part in view where the scroll bar stopped on the way there, S: the section, K: its tree at twice the size, C: what is cut, M: depth, sky, wind.
