@@ -40,12 +40,22 @@ function hingeScene(g,th,o){
   g.setLineDash([1.67*o.u,3.33*o.u]);g.strokeStyle=BL;g.lineWidth=3.64*u;for(const[n,d,z]of[[0,2280,1500],[0,2280,20],[-110,1100,800]]){const p=Array.from({length:41},(_,i)=>{const w=i*Math.PI/90,C=Math.cos(w),S=Math.sin(w);return HP(n*C+d*S,d*C-n*S,z)});g.beginPath();for(let i=0;i<40;i++){g.moveTo(...p[i]);g.lineTo(...p[i+1])}g.stroke()}g.setLineDash([])}
 
  // ---- the parts of the flap: 28 tilted blades, glass, frame, the clamp and its two cheeks
+ // the two diagonals are one flat cross: they lie in the same plane and meet in the middle, so neither passes over the other, whichever side is seen.
+ // Its arms run at 45 degrees from (d 1100, z 800), 700*sqrt2 long and 60 wide, 80 thick. First the sides of the arms that point away from the eye, then the others, last the face
+ const brace=()=>{const q=Math.SQRT1_2,A=700*Math.SQRT2,C=front?0:PI,f=dot(R([1,0,0]),HV)>0?40:-40,U=[[q,q],[-q,q],[-q,-q],[q,-q]],P=(n,a,b,i)=>{const u=U[i],v=U[(i+1)%4];return HP(...R([n,1100+a*u[0]+b*v[0],800+a*u[1]+b*v[1]]))},to=U.map(u=>dot(R([0,...u]),HV)>0);
+  for(const near of[false,true])for(let i=0;i<4;i++){if(to[i]!==near)continue;const l=to[(i+1)%4],r=to[(i+3)%4],Q=[];
+   // the sides of this arm that are turned to the eye: left, right, end; and the line at each of their ends (0: none). C: the inner corner, which the book leaves out on the side with the plate
+   if(l)Q.push([[30,30],[A,30],near?C:0,near?PI:PO]);if(r)Q.push([[30,-30],[A,-30],near?C:0,near?PI:PO]);if(near)Q.push([[A,-30],[A,30],r?0:PO,l?0:PO]);
+   for(const[a,b]of Q){g.fillStyle='#fff';g.beginPath();[P(f,...a,i),P(f,...b,i),P(-f,...b,i),P(-f,...a,i)].forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()}
+   for(const[a,b,v,w]of Q){L([P(-f,...a,i),P(-f,...b,i)],PO);if(v)L([P(f,...a,i),P(-f,...a,i)],v);if(w)L([P(f,...b,i),P(-f,...b,i)],w)}}
+  g.fillStyle='#fff';g.beginPath();for(let i=0;i<4;i++)[[30,-30],[A,-30],[A,30],[30,30]].forEach((c,j)=>i+j?g.lineTo(...P(f,...c,i)):g.moveTo(...P(f,...c,i)));g.closePath();g.fill();
+  for(let i=0;i<4;i++){L([P(f,30,30,i),P(f,A,30,i)],to[(i+1)%4]?PI:PO);L([P(f,30,-30,i),P(f,A,-30,i)],to[(i+3)%4]?PI:PO);L([P(f,A,-30,i),P(f,A,30,i)],to[i]?PI:PO)}};
  const cl=Math.cos(.698132),sl=Math.sin(.698132),pt=(k,d,z)=>HP(...R([k,d,z])),
  blades=()=>{for(let j=28;j--;){const d=190+75*j,q=(a,b)=>[57.4976-a*sl+b*cl,d-a*cl-b*sl,120];prism([q(-35,-2),q(35,-2),q(35,2),q(-35,2)],[0,0,1380],R,{fill:front?'#fff':null,w:PA,wi:PB,col:'#7ea0ec'})}},
  edge=(z,a,b)=>{for(const n of[-8,8])L([pt(n,a,z),pt(n,b,z)],PI)},
  glass=()=>{edge(1500,150,2280);for(const n of[-8,8])L([pt(n,2280,1500),pt(n,2280,100)],PI);L([pt(-8,2280,1500),pt(8,2280,1500)],PI)},
  frame=()=>{box(-40,40,150,2280,20,100,R);for(const n of[-8,8])L([pt(n,150,100),pt(n,2280,100)],PI);box(-40,40,70,150,20,1500,R);const q=[[-40,70],[40,70],[40,150],[-40,150]].map(p=>pt(p[0],p[1],1501));g.fillStyle=BL;g.beginPath();q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();q.forEach((p,i)=>L([p,q[(i+1)%4]],PC));
-  box(-14,14,30,70,120,184,R,{off:p=>p[1]===70});const k=30*Math.SQRT1_2;for(const v of[1,-1])prism([[-40,1100-700*v-k,100+k*v],[-40,1100-700*v+k,100-k*v],[-40,1100+700*v+k,1500-k*v],[-40,1100+700*v-k,1500+k*v]],[80,0,0],R);edge(1500,150,400);edge(1500,442.4,1757.6);edge(1500,1800,2280);edge(100,150,357.6);edge(100,1842.4,2280)},
+  box(-14,14,30,70,120,184,R,{off:p=>p[1]===70});brace();edge(1500,150,400);edge(1500,442.4,1757.6);edge(1500,1800,2280);edge(100,150,357.6);edge(100,1842.4,2280)},
  clamp=()=>{box(-56,-40,990,1210,690,910,R);specks(0);if(front)for(const z of[720,880])for(const d of[1020,1180])prism(hex((a,b)=>[-56,d+b,z+a],13),[-12,0,0],R)},
  cheek=(z,i)=>{prism([[-56,1035,z],[-56,1165,z],[-150,1150,z],[-165,1125,z],[-165,1075,z],[-150,1050,z]],[0,0,14],R);specks(i)},
  head=z=>prism(hex((a,b)=>[-110+a,1100+b,z],22),[0,0,10],R),
