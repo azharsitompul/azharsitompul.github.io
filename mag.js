@@ -79,13 +79,13 @@ function tend(){for(const p of hosts){const el=p.el;if(!p.near&&p.o){plates.spli
   if(p.near&&!p.o&&!p.bad){const n=el.dataset.s,sc=SCENES[n];if(el.dataset.y)sc.pos=+el.dataset.y;let o=null;try{o=(sc.sway?sway:alive)(el,n,{x:+(el.dataset.x||.5)})}catch(x){console.error(x)}if(!o){p.bad=true;return}p.o=o;o.el=el;o.on=still?0:1;if(el.dataset.k==='0')o.manual=0;if(el.dataset.k==='m'){o.manual=EV.k;EV.o=o}plates.push(o);return}}}
 
 /* ---------- timetable ---------- */
-const TT=[['school','School day','students only, plaza shut',1,0],['public','Public day','open through to the courtyard',1,1],['market','Weekend market','bazaar in the plaza',1,1],['storm','Storm','both half open against the rain',.5,.5],['evening','Evening','restaurant only, front shut',0,1],['night','Night','both shut',0,0]];
+const TT=[['school','School day','students only, plaza shut',1,0],['public','Public day','open through to the courtyard',1,1],['market','Weekend market','bazaar in the plaza',1,1],['evening','Evening','restaurant only, front shut',0,1],['night','Night','both shut',0,0],['storm','Storm','both half open against the rain',.5,.5]];
 // plays by itself; a click holds that state until the page has been left
 const cyc=(host,btns,ms,go,stay,first=0,when)=>{const n=btns.length,o={i:first,at:-1,n:0,f:1,held:false,v:when||vis(host,'-25% 0px'),nr:vis(host,'20px 0px')};o.set=(i,by)=>{o.i=i;o.at=W;o.n++;if(by)o.held=true;btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));go(i)};btns.forEach((b,i)=>b.onclick=()=>o.set(i,true));
  o.tick=()=>{if(!o.v.on){o.at=-1;if(o.held||o.i!==first){if(!o.nr.on){o.held=false;o.set(first);o.at=-1}}return}if(o.at<0){o.at=W;o.n=0}const d=(ms.call?ms(o.i):ms[o.i%ms.length])*(o.n?1:o.f),p=o.held?1:cl((W-o.at)/d);btns[o.i].style.setProperty('--p',p);if(!o.held&&!paused&&p>=1&&!(stay&&o.i===n-1))o.set((o.i+1)%n)};return o};
 const stk=$('.stk'),cells=$('.cells');TT.forEach((s,i)=>{const im=new Image(),hr=document.createElement('div');hr.className='hr';im.alt='';im.loading='lazy';im.decoding='async';im.dataset.v=`${i>2?'td':'t'}_${s[0]}`;im.src=`img/${im.dataset.v}_s.webp`;hr.append(im);stk.append(hr);
- const b=document.createElement('button');b.innerHTML=`<span>${i+1} · ${s[1]}</span><span class="bar${s[3]?' on':''}" style="--v:${s[3]}"><i></i><u>Front</u></span><span class="bar${s[4]?' on':''}" style="--v:${s[4]}"><i></i><u>Plaza</u></span>`;b.title=s[2];cells.append(b)});
-const tt=cyc($('#time'),$$('button',cells),[4.6,4.6,5,8.5,6,6],i=>hour(i));tt.f=.3;let upper=null,under=null,ord=0;
+ const b=document.createElement('button');b.innerHTML=`<span>${i+1} · ${s[1]}</span><span class="bar${s[3]?' on':''}" style="--v:${s[3]}"><i></i><u>Front</u></span><span class="bar${s[4]?' on':''}" style="--v:${s[4]}"><i></i><u>Plaza</u></span><small>${s[2]}</small>`;cells.append(b)});
+const tt=cyc($('#time'),$$('button',cells),[4.6,4.6,5,6,6,8.5],i=>hour(i));tt.f=.3;let upper=null,under=null,ord=0;
 /* the flaps of the glass swing from one hour to the next: they are cut from the drawing of each hour (tf_*), turned on their hinges, and laid over the picture only while they move.
    All in the pixels of the drawing, 2700 by 1419. h: near and far end of the hinge; then the far and near free corner when shut, half open and open */
 const FQ={F:{h:[881,1055,960,1080.5],s:[[1003,1196,899,1163.7],[912,1224,801,1189],[896,1163.7,773,1127]],i:3,r:'F'},P:{h:[1400,1114,1513,1085],s:[[1513,1203,1400,1232.7],[1559.4,1201.4,1448.7,1232.7],[1579.4,1161.4,1469.8,1183]],i:4,r:'P'},S:{h:[1613,987,1580.5,1045],s:[[1579.4,1162.5,1612,1106],[1667.4,1138,1700,1080],[1703,1080,1734.4,1020.5]],i:4,r:'P'}};
@@ -105,7 +105,7 @@ function drawFlaps(dt){if(!fl)return;fl.t+=dt;const{a,b,m}=fl,w=stk.clientWidth,
    for(let i=0;i<n;i++)for(let j=0;j<l;j++){const p=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,y])=>[E(x/n),V(y/l)]);for(const t of[[0,1,2],[0,2,3]])tri(g,im,t.map(x=>src(...p[x])),t.map(x=>at(to,...p[x])),.35/z*.5)}}}
  g.restore();if(fl.out>=1){for(const k of m)FS[k].u=FS[k].b;fl=null;fcv.style.opacity=0}}
 const tims=$$('.hr',stk),put=(e,v)=>{e.style.transition='none';e.style.opacity=v;e.offsetWidth;e.style.transition=''};
-function hour(i){const m=tims[i],go=()=>{if(tt.i!==i||m===upper)return;air1&&air1.set([0,0,0,1,2,2][i]);if(m===under&&+getComputedStyle(upper).opacity<.97){fl=null;fcv.style.opacity=0;for(const k in FS)FS[k].u=TT[i][FQ[k].i];upper.style.opacity=0;[upper,under]=[under,upper];return}under=upper;upper=m;if(under)swing(tims.indexOf(under),i);m.style.zIndex=++ord;if(under){put(m,0);m.style.opacity=1}else put(m,1);clearTimeout(hour.t);hour.t=setTimeout(()=>tims.forEach(e=>e!==upper&&put(e,0)),3200)};fget(i);fget((i+1)%6);tims[(i+1)%6].firstChild.loading='eager';const e=m.firstChild;e.loading='eager';newV=true;e.decode?e.decode().then(go,go):go()}
+function hour(i){const m=tims[i],go=()=>{if(tt.i!==i||m===upper)return;air1&&air1.set([0,0,0,2,2,1][i]);if(m===under&&+getComputedStyle(upper).opacity<.97){fl=null;fcv.style.opacity=0;for(const k in FS)FS[k].u=TT[i][FQ[k].i];upper.style.opacity=0;[upper,under]=[under,upper];return}under=upper;upper=m;if(under)swing(tims.indexOf(under),i);m.style.zIndex=++ord;if(under){put(m,0);m.style.opacity=1}else put(m,1);clearTimeout(hour.t);hour.t=setTimeout(()=>tims.forEach(e=>e!==upper&&put(e,0)),3200)};fget(i);fget((i+1)%6);tims[(i+1)%6].firstChild.loading='eager';const e=m.firstChild;e.loading='eager';newV=true;e.decode?e.decode().then(go,go):go()}
 let air1=null;tt.set(0);const rainBox=document.createElement('canvas');rainBox.className='rn';rainBox.style.zIndex=9999;fcv.style.zIndex=9998;stk.append(fcv,rainBox);
 
 /* ---------- gate: the camera goes closer to the plaza gate; there the drawn flap swings on its hinge, pushed by its piston ---------- */
@@ -140,8 +140,8 @@ function drawGate(dt,q,z,ox,oy,rest,d){gon.on=q>.9;gcv.style.visibility=q>.002?'
  g.restore()}
 
 /* ---------- evening ---------- */
-let air2=null;const EV={k:0,go:0,o:null};const evs=[['Market morning','both gates open'],['Storm','both half open against the rain'],['Evening','plaza open, front shut']],evh=$('.ev');evs.forEach(s=>{const b=document.createElement('button');b.innerHTML=`${s[0]}<small>${s[1]}</small>`;evh.append(b)});
-const eve=cyc($('#eve'),$$('button',evh),[6,9,8.5],i=>{EV.go=i===2?1:0;$('.sto').classList.toggle('on',i===1);air2&&air2.set(i)},true);eve.f=.4;eve.set(0);
+let air2=null;const EV={k:0,go:0,o:null};const evs=[['Market morning','both gates open'],['Evening','plaza open, front shut'],['Storm','both half open against the rain']],evh=$('.ev');evs.forEach(s=>{const b=document.createElement('button');b.innerHTML=`${s[0]}<small>${s[1]}</small>`;evh.append(b)});
+const eve=cyc($('#eve'),$$('button',evh),[6,8.5,9],i=>{if(i<2)EV.go=i;$('.sto').classList.toggle('on',i===2);air2&&air2.set([0,2,1][i])},true);eve.f=.4;eve.set(0);
 
 /* ---------- plan folds up into the section ---------- */
 const secp=$('#secp'),fold=$('#fold'),ov=$('#ov'),vF=vis(fold);let sec=null,F={},flow=null,secN=vis(fold,'2600px 0px');
@@ -321,7 +321,7 @@ function dropV(l){if(l.job){l.job.stop();l.job=null}if(l.cv){offV(l.cv);l.cv=nul
 function showV(l,cv,g){const old=l.cv;cv.className='vc '+l.cls+(l.on?' on':'')+(old?'':' new');Object.assign(cv.style,g.css);
  if(old)old.after(cv);else if(l.o){const n=l.L.filter(q=>q.cv&&q.j<l.j).pop();(n?n.cv:l.im).after(cv)}else l.im.after(cv); // deeper steps lie above
  l.cv=cv;if(!l.d.p&&!l.j)l.im.classList.add(l.o?'gz':'gone');if(old)offV(old);else requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.toggle('new',false)))}
-function tendV(){newV=false;if(!VTD.can)return;const h=innerHeight,near=h*(small?2:2.6);tendF(h);for(const s of SWAYS)s.tend();if(bv)bv.fit();
+function tendV(){newV=false;if(!VTD.can)return;const h=innerHeight,near=h*(small?2:2.6);tendF(h);restF();for(const s of SWAYS)s.tend();if(bv)bv.fit();
  for(const l of VL){const full=lbo&&lbo.b.contains(l.h),v=full?0:away(l.e,h);l.v=v+(l.far?h*l.far+(l.o&&Math.abs(l.j-l.o.i)*h*.2):0)+(l.turn?l.turn()*h*.12:0)+(lbo&&!full?h*9:0);
   if(v>h*(small?4:6)&&!full){if(l.cv||l.job)dropV(l);l.gn=-1;continue}if(v>near&&!l.cv&&!l.job)continue;
   if(l.gn!==gnV){l.gn=gnV;const g=l.g=l.geo(),k=g?[g.W,g.H,g.z.toFixed(5),g.x.toFixed(2),g.y.toFixed(2)].join():'';if(k!==l.k){if(!g){dropV(l);continue}if(l.job)l.job.stop();l.k=k;l.job=null;if(l.cv&&!l.o)l.cv.style.width=l.cv.style.height='100%';l.want=true}}
@@ -331,11 +331,20 @@ function tendV(){newV=false;if(!VTD.can)return;const h=innerHeight,near=h*(small
 const foldG=()=>{const w=secp.clientWidth,h=secp.clientHeight,d=Math.min(dpx(),Math.sqrt((small?6e6:9e6)/(w*h||1))),z0=Math.min(w/847,h/785.2)*(small?1.35:1)/PK,z1=small?h/464.3:Math.min(w/846.85,(h-104)/464.3),cx0=PX+(small?290:423.5)*PK,cy0=HY+(392.6-511.65)*PK;
  return{w,h,d,z0,z1,o0:[w/2-cx0*z0,h/2-cy0*z0],o1:[w/2-(small?330:423.4)*z1,0],gzz:small?Math.max(w/400,h/440):Math.max(w/610,h/500),cgx:small?455:440,cgy:small?466:470}};
 const GP={},FJ=[],GJ=[];let GPn=0,fkey='',fv=0;
+// d_: drawing, L,U,SW,SH: where it lies in points of the screen, box: the part that is wanted
+const partF=(d_,L,U,SW,SH,box)=>{const c=d_.c,a=Math.floor(Math.max(L,box[0])),b=Math.floor(Math.max(U,box[1])),W=Math.ceil(Math.min(L+SW,box[2]))-a,H=Math.ceil(Math.min(U+SH,box[3]))-b,z=SW/(c[2]-c[0]);return{a,b,W,H,z,x:c[0]+(a-L)/z,y:c[1]+(b-U)/z,m:[SW/W,SH/H,(L-a)/W,(U-b)/H]}};
+// on its way from the plan to the line X-X the camera follows the scroll bar: where it stops, the part in view is drawn for that very place
+let fqk='',fqt=0,fqz=0,fqJ=null;
+function restF(){if(!sec||!F.z)return;const G=foldG(),{w,h,d,z0,z1}=G,z=F.z,k=!F.th&&!gw&&fv<=0&&z>z0*1.00001&&z<z1*.99999?[z,F.ox,F.oy,w,h,d].join():'';
+ if(k!==fqk){fqk=k;fqt=performance.now();if(fqJ){fqJ();fqJ=null}if(fqz&&(!k||Math.abs(Math.log(z/fqz))>.12)){fqz=0;sec.drop('Q')}return}
+ if(!k||fqJ||fqz===z||performance.now()-fqt<170)return;
+ const q=partF(VD.plan,(F.ox+PX*z)*d,(F.oy+(HY-511.65*PK)*z)*d,847*PK*z*d,785.2*PK*z*d,[0,0,Math.round(w*d),Math.round(h*d)]);if(q.W<2||q.H<2)return;
+ const t=sec.strips('Q',q.W,q.H,q.m),j=VTD.draw(VD.plan,q.x,q.y,q.z,q.W,q.H,{prio:()=>-5,each:(b,y)=>t.put(b,y)}),stop=fqJ=()=>{j.stop();t.stop()};
+ j.p.then(()=>{if(fqJ!==stop)return;fqJ=null;t.done();fqz=z;dirty=true},()=>{t.stop();if(fqJ===stop)fqJ=null})}
 function tendF(H){if(!sec&&!gload)return;fv=away(fold,H);const G=foldG(),{w,h,d,z0,z1,o0,o1}=G,key=[w,h,d,small].join()+(sec?'s':'')+(gload?'g':'');if(w<8||key===fkey)return;fkey=key;
- // d_: drawing, L,U,SW,SH: where it lies in points of the screen, box: the part that is wanted
- const part=(d_,L,U,SW,SH,box)=>{const c=d_.c,a=Math.floor(Math.max(L,box[0])),b=Math.floor(Math.max(U,box[1])),W=Math.ceil(Math.min(L+SW,box[2]))-a,H=Math.ceil(Math.min(U+SH,box[3]))-b,z=SW/(c[2]-c[0]);return{a,b,W,H,z,x:c[0]+(a-L)/z,y:c[1]+(b-U)/z,m:[SW/W,SH/H,(L-a)/W,(U-b)/H]}},all=[-1e9,-1e9,1e9,1e9];
+ const part=partF,all=[-1e9,-1e9,1e9,1e9];
  while(FJ.length)FJ.pop()();while(GJ.length)GJ.pop()();
- if(sec)[['P','plan',d,z0,o0,all,0],['S','section',d,z1,o1,all,1],['R','plan',d,z1,o1,[0,-.35*h*d,w*d,h*d],2],['K','section',2*d,z1,o1,null,3]].forEach(([n,v,k,z,o,box,o_])=>{const pl=v==='plan',L=(o[0]+(pl?PX*z:0))*k,U=(o[1]+(pl?(HY-511.65*PK)*z:0))*k,SW=(pl?847*PK:846.85)*z*k,SH=(pl?785.2*PK:464.3)*z*k,q=part(VD[v],L,U,SW,SH,box||[L+.342*SW,U+.575*SH,L+.498*SW,U+.81*SH]);if(q.W<2||q.H<2||q.W>8192||q.H>8192)return;
+ if(sec)[['P','plan',d,z0,o0,all,0],['S','section',d,z1,o1,all,1],['R','plan',d,z1,o1,[-.4*w*d,-.35*h*d,1.4*w*d,h*d],2],['K','section',2*d,z1,o1,null,3]].forEach(([n,v,k,z,o,box,o_])=>{const pl=v==='plan',L=(o[0]+(pl?PX*z:0))*k,U=(o[1]+(pl?(HY-511.65*PK)*z:0))*k,SW=(pl?847*PK:846.85)*z*k,SH=(pl?785.2*PK:464.3)*z*k,q=part(VD[v],L,U,SW,SH,box||[L+.342*SW,U+.575*SH,L+.498*SW,U+.81*SH]);if(q.W<2||q.H<2||q.W>8192||q.H>8192)return;
   const t=sec.strips(n,q.W,q.H,q.m),j=VTD.draw(VD[v],q.x,q.y,q.z,q.W,q.H,{prio:()=>fv+o_*200,each:(b,y)=>t.put(b,y)});j.p.then(()=>t.done(),()=>t.stop());FJ.push(()=>{j.stop();t.stop()})});
  if(gload){const k=G.gzz*d,L=(w/2-G.cgx*G.gzz)*d,U=(h/2-G.cgy*G.gzz)*d,W=Math.round(w*d),H=Math.round(h*d);['g_shut','g_shut_b','g_open_b','g_open','g_half_b','g_half'].forEach((n,i)=>{const m=i?0:.42,q=part({c:[-535.1,-2.2,3057,3394.4]},L,U,891.5*k,843*k,[Math.max(-m*W,L+132.9*k),-m*H,W*(1+m),H*(1+m)]);
   const j=VTD.draw(VD[n],q.x,q.y,q.z,q.W,q.H,{prio:()=>fv+(i?700+i*100:150)});j.p.then(cv=>{GP[n]={cv,a:q.a,b:q.b,r:[(q.a-L)/k,(q.b-U)/k,q.W/k,q.H/k]};GPn++;dirty=true},()=>{});GJ.push(j.stop)})}}
@@ -344,7 +353,7 @@ function tendF(H){if(!sec&&!gload)return;fv=away(fold,H);const G=foldG(),{w,h,d,
 const vv=window.visualViewport,PZ=[];let pzt=0;
 const foldAt=()=>{if(!F.z||fv>0)return null;const G=foldG(),{w,h}=G,near=(a,b)=>Math.abs(a/b-1)<1e-5;
  if(gw===1){if(ga.t<1)return null;const c=VD.g_shut.c,z=G.gzz*891.5/(3057+535.1);return{d:VD['g_'+['shut','open','half'][gate.i]],z,L:w/2-G.cgx*G.gzz,U:h/2-G.cgy*G.gzz,c}}
- if(gw)return null;if(!F.th&&near(F.z,G.z0))return{d:VD.plan,z:847*PK*F.z/(VD.plan.c[2]-VD.plan.c[0]),L:F.ox+PX*F.z,U:F.oy+(HY-511.65*PK)*F.z,c:VD.plan.c};
+ if(gw)return null;if(!F.th&&!F.cutp)return{d:VD.plan,z:847*PK*F.z/(VD.plan.c[2]-VD.plan.c[0]),L:F.ox+PX*F.z,U:F.oy+(HY-511.65*PK)*F.z,c:VD.plan.c};
  if(F.rev>=1&&near(F.z,G.z1))return{d:VD.section,z:846.85*F.z/(VD.section.c[2]-VD.section.c[0]),L:F.ox,U:F.oy,c:VD.section.c};return null};
 const seenV=()=>{const o=[],full=lbo&&lbo.b;for(const l of VL){if(!l.cv||!l.g||(l.o&&!l.on)||(full?!full.contains(l.h):l.v>0)||(l.h.className.includes('lay')&&getComputedStyle(l.h).opacity==='0'))continue;const r=l.cv.getBoundingClientRect();if(r.width<4)continue;const k=l.cv.width/r.width,z=l.g.z/k,R=l.h.getBoundingClientRect(),s=R.width/l.h.offsetWidth;
   o.push({id:l,d:l.d,z,x:l.g.x-r.left/z,y:l.g.y-r.top/z,r:[r.left,r.top,r.right,r.bottom],put(cv,a,b,w,h){cv.className='vc';Object.assign(cv.style,{left:(a-R.left)/s+'px',top:(b-R.top)/s+'px',width:w/s+'px',height:h/s+'px'});l.cv.after(cv)}})}
@@ -391,10 +400,10 @@ function drawLine(dt,all){const first=!still&&!small&&performance.now()-born<210
 const root=document.documentElement,foot=$('footer');
 function Air(el){const g=$('.air.g',el),k=$('.air.k',el);let s=0,tm=0;const o={el,get s(){return s},set(n){if(n===s)return;const full=+getComputedStyle(k).opacity>.97;clearTimeout(tm);
   if(n===2)tm=setTimeout(()=>put(g,0),3200);else if(s===2&&full)put(g,n);else g.style.opacity=n;k.style.opacity=n===2?1:0;s=n;el.dataset.t=['','g','k'][n]}};return o}
-const m1=$('#m1'),m2=$('#m2'),deep=$('.deep');air1=Air(m1);air2=Air(m2);air1.set([0,0,0,1,2,2][tt.i]);let raining=0,fs='',mvd=0;
+const m1=$('#m1'),m2=$('#m2'),deep=$('.deep');air1=Air(m1);air2=Air(m2);air1.set([0,0,0,2,2,1][tt.i]);let raining=0,fs='',mvd=0;
 const nt=$('#eve .nt');let ntk=-1;
 function setMood(dt){// while the storm covers the view, the light behind it is already turning to evening
- if(eve.i===1&&eve.at>=0&&W-eve.at>3.4)EV.go=1;
+ if(eve.i===2&&eve.at>=0&&W-eve.at>3.4)EV.go=0;
  const y=scrollY,h=innerHeight,b=y+h-46,inn=(e,p,d=0)=>{const q=at_(e),f=Math.min(h*.32,340)*.5;return p>q.t+(d?-f:f)&&p<q.t+q.h-(e===m2?f:f)},s=inn(deep,b,1)?2:inn(m2,b)?air2.s:inn(m1,b)?air1.s:0,k=['','g','k'][s];
  if(k!==fs){fs=k;foot.classList.toggle('quick',performance.now()-mvd<500);foot.dataset.t=k}
  const a=inn(deep,y+h*.85,1)||air2.s===1&&seen(m2,h,.3)||air1.s===1&&seen(m1,h,.3)||gateRain()||RP.some(p=>!p.dry&&p.r.length&&seen(p.e,h,.02))?1:0;raining+=cl(a-raining,-dt/1.1,dt/.5)}
@@ -421,12 +430,12 @@ function fetchAhead(){const h=innerHeight;while(flying<4&&toGet.length){let b=0,
 /* ---------- running foot and clock ---------- */
 const secs=$$('[data-f]'),fol=$('#folio'),nav=$$('nav a');let sy0=-1;
 const layout=()=>{small=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches;sy0=-1;spots.clear();maxY=root.scrollHeight-innerHeight;$$('.spr>.tx').forEach(e=>e.style.setProperty('--st',Math.min(24,innerHeight-58-e.offsetHeight)+'px'));ZM.forEach(o=>setZ(o,true));hosts.forEach(p=>stillFit(p.el));layLine();moveV();dirty=true};let dirty=true,cur=secs[0],rd=0,fc=0,lastS=-1e4,slow=16,Ps=-1,hidden=false;addEventListener('resize',layout);{let w=0,h=0;const m=$('main');new ResizeObserver(()=>{if(m.offsetWidth!==w||m.offsetHeight!==h){w=m.offsetWidth;h=m.offsetHeight;layout()}}).observe(m)}document.fonts&&document.fonts.ready.then(layout);layout();
-function onScroll(){const y=scrollY+innerHeight*.5;let c=secs[0];for(const s of secs)if(at_(s).t<y)c=s;const f=String(c===fold&&gT?17:c===turn&&at_(ct).t<y?2:c.dataset.f);if(c!==cur||f!==fol.textContent){cur=c;fol.textContent=f;nav.forEach(a=>a.dataset.n&&a.dataset.n===c.dataset.n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}
+function onScroll(){const y=scrollY+innerHeight*.5;let c=secs[0];for(const s of secs)if(at_(s).t<y)c=s;const f=String(c===fold&&gT?17:c===turn&&at_(ct).t<y?2:c.dataset.f);if(c!==cur||f!==fol.textContent){cur=c;fol.textContent=f;nav.forEach(a=>{const on=a.dataset.n&&a.dataset.n===c.dataset.n;if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');if(on||!c.dataset.n&&a===nav[1]){const p=a.parentNode;if(p.scrollWidth>p.clientWidth+1)p.scrollTo({left:a.offsetLeft-p.offsetLeft-(p.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}})}}
 function foldP(){const q=at_(fold);return cl((scrollY-q.t)/(q.h-innerHeight))};
 // a near page is scrolled to; a far one is simply opened
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();const y=t===turn?0:t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(t).scrollMarginTop)||0);scrollTo({top:y,behavior:still||Math.abs(y-scrollY)>innerHeight*2.5?'instant':'smooth'});history.replaceState(null,'',a.getAttribute('href'));LS=lenAt(y)}));
 // of the two pictures of the evening page only the one that is seen is painted; both are while one fades into the other
-let stS=-1,stT=-99;const under_=o=>{const s=eve.i===1;if(s!==stS){stS=s;stT=W}return W-stT>5&&(o===EV.o&&s||o.name==='st'&&!s)};
+let stS=-1,stT=-99;const under_=o=>{const s=eve.i===2;if(s!==stS){stS=s;stT=W}return W-stT>5&&(o===EV.o&&s||o.name==='st'&&!s)};
 let vy=0,fly=false;
 function frame(dt){fc++;const now=performance.now(),mv=scrollY!==sy0;{const q=rd||dt;vy+=((mv&&sy0>=0?Math.min(9e3,Math.abs(scrollY-sy0)/q):0)-vy)*Math.min(1,q*9);const f=vy>(fly?1100:1700);if(f!==fly){fly=f;root.classList.toggle('fly',f)}}if(!paused)W+=rd||dt;if(mv){if(sy0>=0)lastS=mvd=now;sy0=scrollY;onScroll()}const busy=now-lastS<140,rest=now-lastS>220;
  // while the page flies past, moving it is the only job; when it moves at reading speed the drawings carry on at half their rate
