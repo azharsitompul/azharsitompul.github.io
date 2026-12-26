@@ -134,7 +134,7 @@ h2{font-size:23px}.sp,.long .pin.sp{grid-template-columns:1fr;row-gap:18px}.sp{m
 
 
 /* ---------- the page follows the hour: whole sheets of grey and black fade in behind the drawings ---------- */
-:root{--dusk:2.8s;--f:min(32vh,340px)}
+:root{--dusk:2.8s;--f:min(22vh,230px)}
 .mood{position:relative;isolation:isolate}.fade{height:var(--f);position:relative}
 .air{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity var(--dusk) ease-in-out;pointer-events:none;--c:179 179 179;background:linear-gradient(rgb(var(--c)/0),rgb(var(--c)/.1) calc(var(--f)*.2),rgb(var(--c)/.5) calc(var(--f)*.5),rgb(var(--c)/.9) calc(var(--f)*.8),rgb(var(--c)) var(--f),rgb(var(--c)) calc(100% - var(--f)),rgb(var(--c)/.9) calc(100% - var(--f)*.8),rgb(var(--c)/.5) calc(100% - var(--f)*.5),rgb(var(--c)/.1) calc(100% - var(--f)*.2),rgb(var(--c)/0))}.air.k{--c:24 24 24}
 .on>.air{background:linear-gradient(rgb(var(--c)/0),rgb(var(--c)/.1) calc(var(--f)*.2),rgb(var(--c)/.5) calc(var(--f)*.5),rgb(var(--c)/.9) calc(var(--f)*.8),rgb(var(--c)) var(--f))}
