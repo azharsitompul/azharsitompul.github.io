@@ -38,6 +38,10 @@ ct:{size:[2000,2226],pos:.5,part:.74,rects:[[.336,.3073,.404,.4124]],tex:{A:'rco
 // a candle on the table: its flame and the light around it are never quite still
 cd:{size:[2000,2228],pos:.5,rects:[[.62,.66,.32,.27]],tex:{},fs:`void main(){vec2 p=v*cs+co,d=(p-vec2(.7775,.797))*vec2(1.,1.114);float n=ns(vec2(t*2.1,3.))*.6+ns(vec2(t*6.3,9.))*.4,f=(n-.5)*on;
  float g=exp(-dot(d,d)*130.)*.34+exp(-dot(d,d)*2600.)*.5;vec3 c=vec3(1.,.62,.28)*g*max(0.,.42+f*1.5)*on;gl_FragColor=vec4(c,0.);}`},
+// the light that falls through the pool on the floor of the gallery: it drifts and swims as if the water above moved. Worked out on the floor itself (F), so it grows calmer and finer with distance; B: the floor without that light
+ga:{size:[2000,1648],pos:.5,rects:[[0,.69,1,.31]],tex:{A:'rgal.webp',M:'m7.png',B:'gb.webp'},fs:`void main(){vec2 p=v*cs+co;float w=texture2D(M,p).g;if(w<.004)discard;float d=max(p.y-.655,.02),s=t*.8;vec2 F=vec2((p.x-.5)*asp,-1.)/d;
+ vec2 o=vec2(ns(F*1.5+vec2(s*.30,s*.11)),ns(F*1.5+vec2(17.-s*.12,s*.27)))*.30+vec2(ns(F*3.7+vec2(5.-s*.42,s*.2)),ns(F*3.7+vec2(s*.24,31.+s*.4)))*.13-.215,q=p+o*vec2(d/asp,d*d)*w*on;
+ float g=1.+on*w*(ns(F*1.1+vec2(40.-s*.26,s*.17))-.5)*.8;vec3 b=texture2D(B,p).rgb,c=b+(texture2D(A,q).rgb-texture2D(B,q).rgb)*g;float a=ss(.0,.35,w);gl_FragColor=vec4(c*a,a);}`},
 // the garden of the bench: the crown moves above, the palms and the large leaves stand in front of everything but the tree. m4: how freely each spot of them moves
 r4:{sway:true,tex:{M:'m4.png'},M:'m4.png',A:'r4a',T:'r4p',N:'r4t',parts:[[0,106.3,2869.3,262],[2080,106.3,2690,1280],[680,190,990,620],[1125,106.3,1505,310]],h:1855.7,z:.13,f:.8,w:'texture2D(M,G).g',wn:'ss(.068,0.,Q.y)*ss(0.,.02,G.x)*ss(1.,.98,G.x)',zn:.13,fn:.8},
 // the garden stands in front of the station: each crown moves from its trunk, the grass from the ground
