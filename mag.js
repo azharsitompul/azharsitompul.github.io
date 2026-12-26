@@ -248,16 +248,16 @@ function pageRain(a){if(a<.004){if(shown){sheet.style.display='none';shown=false
  const gl=RG.gl;gl.viewport(0,0,cw,ch);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(RG.r,w,h);if(rn){gl.bufferSubData(gl.ARRAY_BUFFER,0,RB.subarray(0,rn));gl.drawArrays(gl.TRIANGLES,0,rn/7)}}
 
 /* ---------- hinge and piston: the piston pushes the flap through its opening positions and pulls it back ---------- */
-const hg=$('#hg'),hgc=$$('[data-h]',hg).map(e=>({e,k:e.dataset.h,v:vis(e,'120px 0px')})),hgp=['.lp','.lf','.lc','.dp','.df'].map(s=>$(s,hg)),hgv=vis(hg,'160px 0px');let hgt=0,hga=-1;
+const hg=$('#hg'),hgc=$$('[data-h]',hg).map(e=>({e,k:e.dataset.h,v:vis(e,'120px 0px')})),hgp=['.lp','.lf','.lc','.dp','.df'].map(s=>$(s,hg)),hgv=vis(hg,'160px 0px');let hgt=0,hga=-1,hgz=1;
 // how far open, in degrees: open in 4.4 s, stay, close in 4.4 s, stay
-const hgA=t=>{t%=11.2;return 80*(ss(0,4.4,t)-ss(5.8,10.2,t))},HGP=p=>[315.35+p[0]/6.1275,429.45+p[1]/6.1275].map(v=>v.toFixed(2)),HGC={ha:[360.3,1597.4,257.4,1.37],hh:[1422.8,607.2,257.4,1.37],hp:[0,0,171.6,1.02]};
-function drawHinge(all){const a=(still?0:hgA(hgt))*Math.PI/180;if(a===hga&&!all)return;hga=a;const c=Math.cos(a),s=Math.sin(a),E=HP(-52.5*c+573.2*s,573.2*c+52.5*s,-364),cx=E[0]-51,cy=E[1]+13;
- for(const o of hgc){if(!o.v.on&&!all)continue;if(all||!o.w){o.w=o.e.clientWidth;o.h=o.e.clientHeight;if(!o.w)continue}const m=o.k==='m',g=size(o.e,o.w,o.h,small?3:2),q=HGC[o.k];let z=o.w/3000;
-  if(!m){z=o.w/(2*q[2]);const x=o.k==='hp'?cx:q[0],y=o.k==='hp'?cy:q[1];g.translate(o.w/2-x*z,o.h/2-y*z)}g.scale(z,z);
-  if(o.k==='hp'&&cx<1590){g.strokeStyle='#e2a596';g.lineWidth=.7;g.beginPath();for(let i=20;i<45;i++){const y=208.6+39.457*i;g.moveTo(1300,y-27.8);g.lineTo(1412,y-35.6)}g.stroke();g.strokeStyle=COL[0];g.lineWidth=1.9;g.beginPath();g.moveTo(1412.3,400);g.lineTo(1412.3,1753);g.stroke()}
-  hingeScene(g,a,m?3.26:q[3],{guides:1,detail:!m})}
+const hgA=t=>{t%=11.2;return 80*(ss(0,4.4,t)-ss(5.8,10.2,t))},HGP=p=>[315.35+p[0]/6.127451,429.45+p[1]/6.127451].map(v=>v.toFixed(2)),HGC={m:[1500,1029.41,1500],ha:[360.513,1597.274,257.353],hh:[1423.057,606.972,257.353],hp:[0,0,171.568]};
+function drawHinge(all){const a=(still?0:hgA(hgt))*Math.PI/180;if(a===hga&&!all)return;hga=a;const c=Math.cos(a),s=Math.sin(a),e=HE(c,s),E=HP(...e),cx=E[0]-48.77,cy=E[1]+12.74;
+ for(const o of hgc){if(!o.v.on&&!all)continue;if(all||!o.w){[o.w,o.h]=cssW(o.e.parentNode);if(!o.w)continue}
+  const m=o.k==='m',q=HGC[o.k],k=Math.min(dpx()*hgz,Math.sqrt((small?9e6:16.5e6)/(o.w*o.h))),W=Math.round(o.w*k),H=Math.round(o.h*k),cv=o.e,g=cv.getContext('2d'),z=o.w*k/(2*q[2]);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv.style.width=W/k+'px';cv.style.height=H/k+'px'}
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(z,0,0,z,o.w*k/2-(o.k==='hp'?cx:q[0])*z,o.h*k/2-(o.k==='hp'?cy:q[1])*z);hingeScene(g,a,{k:o.k,u:m?1.470588:q[2]/500})}
  // the names stay where they are; their lines follow the parts that move
- const T=[-980.7,990.1,-1120.4],e=[-52.5*c+573.2*s,573.2*c+52.5*s,-364],l=Math.hypot(...e.map((v,i)=>v-T[i])),p=HGP(HP(...T.map((v,i)=>v+(e[i]-v)/l*577.6))),f=HGP(HP(8.3*c+1016*s,1016*c-8.3*s,-139)),q=HGP([cx,cy]);
+ const l=Math.hypot(...e.map((v,i)=>v-HT[i])),p=HGP(HP(...HT.map((v,i)=>v+(e[i]-v)/l*1098))),f=HGP(HP(16*c+1932*s,1932*c-16*s,1236)),q=HGP([cx,cy]);
  hgp[0].setAttribute('d',`M${p}L520.6 774H530`);hgp[1].setAttribute('d',`M${f}L637.5 774H648`);[[2,q],[3,p],[4,f]].forEach(([i,v])=>{hgp[i].setAttribute('cx',v[0]);hgp[i].setAttribute('cy',v[1])})}
 
 /* ---------- road plan: a bar goes over the drawing, and the new road fades in behind it. It runs by itself until someone takes the bar ---------- */
@@ -278,20 +278,20 @@ const walk=$('.walkto'),wp=$('.rt0',walk),wpw=$('.rw0',walk),wl=wp.getTotalLengt
 const ZM=$$('.zm').map(el=>({el,v:vis(el),pin:$('.pin',el),vw:$('.vw',el),sheet:$('.sheet',el),A:+$('.sheet',el).dataset.a,st:$$('.st',el).map(e=>({e,d:e.dataset.c.split(',').map(Number),ph:e.dataset.ph?.split(',').map(Number),u:'u'in e.dataset})),lead:$('.lead',el),id:el.id,i:0,dm:el.classList.contains('dm'),
  pops:$$('.pop',el).map(e=>({e,i:+e.dataset.i,f:e.dataset.from.split(',').map(Number),d:e.dataset.to.split(',').map(Number),ph:e.dataset.ph?.split(',').map(Number),sh:'sheet'in e.dataset}))}));
 ZM.forEach(o=>o.pops.forEach(p=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML='<path class="bk"/><circle class="dc"/><path/>';o.lead.append(g);p.g=g;p.bk=g.firstChild;p.dc=p.bk.nextSibling;p.ln=g.lastChild}));
-function camZ(o,s,W,H){const[x,y,w,h]=small&&s.ph||s.d,pad=small?1:.985,z=Math.min(W/(w*o.A),H/h)*pad;let ox=W/2-(x+w/2)*o.A*z,oy=H/2-(y+h/2)*z;if(!s.u&&!(small&&s.ph)){const sw=o.A*z;ox=sw>=W?cl(ox,W-sw,0):(W-sw)/2;oy=z>=H?cl(oy,H-z,0):(H-z)/2}return[z,ox,oy]}
+function camZ(o,s,W,H){const[x,y,w,h]=small&&s.ph||s.d,pad=small?1:.985,z=Math.min(W/(w*o.A),H/h)*pad;let ox=W/2-(x+w/2)*o.A*z,oy=H/2-(y+h/2)*z;if(!s.u&&!(small&&s.ph)){const sw=o.A*z;ox=sw>=W?cl(ox,W-sw,0):(W-sw)/2;oy=z>=H?cl(oy,H-z,0):(H-z)/2}const k=devicePixelRatio||1;return[z,Math.round(ox*k)/k,Math.round(oy*k)/k]}
 // one move for each step, run by the browser itself: a fast scroll passes through, a slow one watches it
 function setZ(o,now){if(!o.sheet.isConnected||o.sheet.parentNode!==o.vw)return;const n=o.st.length,W=o.vw.clientWidth,H=o.vw.clientHeight,b=camZ(o,o.st[0],W,H),i=o.i,[z,ox,oy]=camZ(o,o.st[i],W,H),S=o.sheet.style,k=q=>Math.min(1,Math.pow(b[0]/q,.8));
  if(now){o.el.classList.add('now');S.width=o.A*b[0]+'px';S.height=b[0]+'px';for(const p of o.pops){p.t=small&&p.ph||p.d;const[pz,px,py]=camZ(o,o.st[p.i],W,H),fx=px+p.f[0]*o.A*pz,fy=py+p.f[1]*pz,fr=p.f[2]*o.A*pz,x=p.sh?px+p.t[0]*o.A*pz:p.t[0]*W,y=p.sh?py+p.t[1]*pz:p.t[1]*H,c=p.sh?p.t[2]*o.A*pz:Math.min(p.t[2]*Math.min(W,H),W*.36),E=p.e.style;
    E.left=x-c+'px';E.top=y-c+'px';E.width=E.height=2*c+'px';E.setProperty('--from',`translate(${fx-fr-x+c}px,${fy-fr-y+c}px) scale(${fr/c})`);E.setProperty('--k',k(pz));p.dc.setAttribute('cx',fx);p.dc.setAttribute('cy',fy);p.dc.setAttribute('r',fr);p.bk.setAttribute('d',small&&p.ph?`M-2 ${y-c*1.17-14}H${W+2}V${H+2}H-2z`:'');
    // two tangents tie the detail to the place it comes from
    const D=Math.hypot(x-fx,y-fy),th=Math.atan2(y-fy,x-fx),be=Math.acos((fr-c)/D);p.ln.setAttribute('d',D>Math.abs(c-fr)+4?[1,-1].map(m=>{const v=th+m*be;return`M${fx+Math.cos(v)*fr} ${fy+Math.sin(v)*fr}L${x+Math.cos(v)*c} ${y+Math.sin(v)*c}`}).join(''):'');}}
- S.transform=`translate(${ox.toFixed(2)}px,${oy.toFixed(2)}px) scale(${(z/b[0]).toFixed(5)})`;S.setProperty('--k',k(z).toFixed(3));S.opacity=o.dm&&!small&&o.pops.some(p=>p.i===i)?.33:1;o.z=z;o.sheet.dataset.i=i;
+ S.transform=`translate(${ox}px,${oy}px) scale(${z/b[0]})`;S.setProperty('--k',k(z).toFixed(3));S.opacity=o.dm&&!small&&o.pops.some(p=>p.i===i)?.33:1;o.z=z;o.sheet.dataset.i=i;
  o.st.forEach((q,j)=>q.e.classList.toggle('on',j===i));for(const p of o.pops){p.e.classList.toggle('on',p.i===i);p.g.classList.toggle('on',p.i===i)}
  stepV(o);
  if(now){if(o===bz&&bv)fitB();o.el.offsetWidth;o.el.classList.remove('now')}}
 function stepZ(o,dt){const q=at_(o.el),n=o.st.length,i=Math.min(n-1,Math.floor(cl((scrollY-q.t)/(q.h-o.pin.clientHeight))*n));if(i!==o.i){o.i=i;setZ(o)}if(o.id==='walk')drawWalk(o,dt);if(o===bz&&bv){bv.step(dt,o.i,still||bt);bt=0}}
 // the bench: its dust is made when the page comes near and let go when it is far
-const bz=ZM.find(o=>o.id==='bench'),bn=vis(bz.el,'1800px 0px'),fitB=()=>{const W=bz.vw.clientWidth,H=bz.vw.clientHeight;bv.fit(camZ(bz,bz.st[1],W,H)[0]/camZ(bz,bz.st[0],W,H)[0])};let bv=null,bt=1;
+const bz=ZM.find(o=>o.id==='bench'),bn=vis(bz.el,'1800px 0px'),fitB=()=>bv.fit();let bv=null,bt=1;
 function tendB(){if(bn.on&&bv===null){try{bv=benchView($('.dust',bz.el))||false}catch(x){console.error(x);bv=false}if(bv)fitB()}else if(!bn.on&&bv){bv.dispose();bv=null}}
 // the walk draws itself as far as the step it belongs to; full screen, all the way to the train
 let wq=0,wv=0;function drawWalk(o,dt){const big=!o.vw.contains(o.sheet),to=big?1:[.1,.6,1][o.i],v=846.85/(big?o.sheet.clientWidth:o.A*o.z);if(still)wq=to;if(wq===to&&Math.abs(v-wv)<1e-4)return;wq=Math.abs(to-wq)<.001?to:wq+(to-wq)*Math.min(1,dt*2.1);wv=Math.abs(v-wv)<.002?v:mix(wv||v,v,Math.min(1,dt*4));wp.style.strokeWidth=4.4*wv;wpw.style.strokeWidth=7.4*wv;wp.style.strokeDasharray=`${wq*wl} ${wl+9}`;const c=wp.getPointAtLength(wq*wl);hs.forEach((e,j)=>{e.setAttribute('cx',c.x);e.setAttribute('cy',c.y);e.setAttribute('r',(j?6.5:14)*wv);e.style.strokeWidth=1.6*wv;e.style.opacity=wq<.998?1:0})}
@@ -302,22 +302,26 @@ const VL=[],dpx=()=>devicePixelRatio||1,CAP=()=>small?12e6:18e6;const moveV=()=>
 const cssW=e=>{const c=getComputedStyle(e);return[parseFloat(c.width)||0,parseFloat(c.height)||0]};
 // a drawing that fills its place
 const fitV=(d,e)=>{const[w,h]=cssW(e);if(w<8||h<8)return null;let k=dpx();const[x0,y0,x1,y1]=d.c,W0=w*k,H0=h*k;if(W0*H0>CAP())k*=Math.sqrt(CAP()/(W0*H0));const W=Math.round(w*k),H=Math.round(h*k),z=Math.max(w*k/(x1-x0),h*k/(y1-y0)),e_=k===dpx();return{W,H,z,x:(x0+x1)/2-w*k/z/2,y:(y0+y1)/2-h*k/z/2,css:{left:0,top:0,width:e_?W/k+'px':'100%',height:e_?H/k+'px':'100%'}}};
-// a drawing in a zoom story, as the camera sees it from one of the steps: the canvas covers what is in view, pixel for pixel
-const seeV=(d,o,j)=>{const W=o.vw.clientWidth,H=o.vw.clientHeight;if(!W||!H)return null;const k=dpx(),b=camZ(o,o.st[0],W,H)[0],[z,ox,oy]=camZ(o,o.st[j],W,H),r=o.vw.getBoundingClientRect(),p=o.pin.getBoundingClientRect(),vx=r.left,vy=r.top-p.top,s=z/b,[x0,y0,x1]=d.c,X=(vx+ox)*k,Y=(vy+oy)*k,
- a0=Math.floor(Math.max(vx*k,X)),a1=Math.ceil(Math.min((vx+W)*k,X+o.A*z*k)),b0=Math.floor(Math.max(vy*k,Y)),b1=Math.ceil(Math.min((vy+H)*k,Y+z*k)),q=o.A*z*k/(x1-x0);if(a1-a0<4||b1-b0<4)return null;
- return{W:a1-a0,H:b1-b0,z:q,x:x0+(a0-X)/q,y:y0+(b0-Y)/q,css:{left:(a0-X)/k/s+'px',top:(b0-Y)/k/s+'px',width:(a1-a0)/k/s+'px',height:(b1-b0)/k/s+'px'}}};
-$$('main img[data-v]').forEach(im=>{const d=VD[im.dataset.v],h=im.parentNode;if(!d)return;const o=ZM.find(o=>o.sheet===h);
- VL.push({d,im,e:o?o.vw:h,h,cls:o?'vf':'',geo:()=>o&&h.parentNode===o.vw?null:fitV(d,h)});
- if(o){const same=(s,j)=>{for(let i=0;i<j;i++)if(camZ(o,o.st[i],1600,900).join()===camZ(o,s,1600,900).join())return i;return j};
-  o.vz=o.st.map((s,j)=>({d,im,o,j,to:same(s,j),e:o.vw,h,cls:j?'vz':'v0',far:j?.2:0,geo(){return h.parentNode!==o.vw||this.to!==j?null:seeV(d,o,j)}}));VL.push(...o.vz)}});
+// a drawing in a zoom story, as the camera sees it from one of the steps: the canvas covers what is in view, pixel for pixel.
+// It has its true size and lies in the enlarged sheet with the enlargement taken back (t: place, that scale, points for each pixel): a box in a scaled sheet would be rounded to whole points before the scaling, and the lines would go soft
+const atV=(x,y,s,k,W,H)=>({left:0,top:0,width:W/k+'px',height:H/k+'px',transformOrigin:'0 0',transform:`translate(${x}px,${y}px) scale(${s})`});
+const seeV=(d,o,j)=>{const W=o.vw.clientWidth,H=o.vw.clientHeight;if(!W||!H)return null;const k=dpx(),b=camZ(o,o.st[0],W,H)[0],[z,ox,oy]=camZ(o,o.st[j],W,H),r=o.vw.getBoundingClientRect(),p=o.pin.getBoundingClientRect(),vx=Math.round(r.left*k),vy=Math.round((r.top-p.top)*k),s=b/z,[x0,y0,x1]=d.c,X=vx+Math.round(ox*k),Y=vy+Math.round(oy*k),
+ a0=Math.max(vx,X),a1=Math.min(vx+Math.ceil(W*k),X+Math.ceil(o.A*z*k-.01)),b0=Math.max(vy,Y),b1=Math.min(vy+Math.ceil(H*k),Y+Math.ceil(z*k-.01)),q=o.A*z*k/(x1-x0);if(a1-a0<4||b1-b0<4)return null;
+ const t=[(a0-X)/k*s,(b0-Y)/k*s,s,k];return{W:a1-a0,H:b1-b0,z:q,x:x0+(a0-X)/q,y:y0+(b0-Y)/q,t,css:atV(...t,a1-a0,b1-b0)}};
+// a drawing that covers only a part of the sheet it lies on (s: the whole sheet, in the same units) gets a canvas of that part
+const onV=(d,f)=>{if(!d.s)return f(d);const g=f({c:d.s});return g&&partV(g,d.c)};
+// a sheet of a zoom story can hold several drawings, one on top of the other; data-st: for how many steps of the camera this one is needed
+$$('main img[data-v]').forEach(im=>{const d=VD[im.dataset.v],h=im.parentNode;if(!d)return;const o=ZM.find(o=>o.sheet===h||h.classList.contains('lay')&&o.sheet===h.parentNode),l={d,im,e:o?o.vw:h,h,cls:o?'vf':'',story:o,geo:()=>o&&o.sheet.parentNode===o.vw?null:onV(d,q=>fitV(q,h))};VL.push(l);
+ if(o){const same=(s,j)=>{for(let i=0;i<j;i++)if(camZ(o,o.st[i],1600,900).join()===camZ(o,s,1600,900).join())return i;return j},
+  L=l.L=o.st.slice(0,+im.dataset.st||99).map((s,j)=>({d,im,o,j,to:same(s,j),e:o.vw,h,cls:j?'vz':'v0',far:j?.2:0,geo(){return o.sheet.parentNode!==o.vw||this.to!==j?null:onV(d,q=>seeV(q,o,j))}}));L.forEach(q=>q.L=L);(o.vz=o.vz||[]).push(L);VL.push(...L)}});
 tims.forEach((e,i)=>{const l=VL.find(l=>l.h===e);if(l)l.turn=()=>(i-tt.i+6)%6});
-const stepV=o=>{if(!o.vz)return;const t=o.vz[o.i].to;o.vz.forEach(l=>{l.on=l.j===t;if(l.cv)l.cv.classList.toggle('on',l.on)})};ZM.forEach(stepV);
+const stepV=o=>(o.vz||[]).forEach(L=>{const t=L[Math.min(o.i,L.length-1)].to;L.forEach(l=>{l.on=l.j===t;if(l.cv)l.cv.classList.toggle('on',l.on)})});ZM.forEach(stepV);
 const offV=c=>{c.replaceWith();c.width=c.height=0};
-function dropV(l){if(l.job){l.job.stop();l.job=null}if(l.cv){offV(l.cv);l.cv=null}l.k=''}
+function dropV(l){if(l.job){l.job.stop();l.job=null}if(l.cv){offV(l.cv);l.cv=null;l.im.classList.remove(l.o?'gz':'gone')}l.k=''}
 function showV(l,cv,g){const old=l.cv;cv.className='vc '+l.cls+(l.on?' on':'')+(old?'':' new');Object.assign(cv.style,g.css);
- if(old)old.after(cv);else if(l.o){const n=l.o.vz.filter(q=>q.cv&&q.j<l.j).pop();(n?n.cv:l.im).after(cv)}else l.im.after(cv); // deeper steps lie above
- l.cv=cv;if(old)offV(old);else requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.toggle('new',false)))}
-function tendV(){newV=false;if(!VTD.can)return;const h=innerHeight,near=h*(small?2:2.6);tendF(h);for(const s of SWAYS)s.tend();
+ if(old)old.after(cv);else if(l.o){const n=l.L.filter(q=>q.cv&&q.j<l.j).pop();(n?n.cv:l.im).after(cv)}else l.im.after(cv); // deeper steps lie above
+ l.cv=cv;if(!l.d.p&&!l.j)l.im.classList.add(l.o?'gz':'gone');if(old)offV(old);else requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.toggle('new',false)))}
+function tendV(){newV=false;if(!VTD.can)return;const h=innerHeight,near=h*(small?2:2.6);tendF(h);for(const s of SWAYS)s.tend();if(bv)bv.fit();
  for(const l of VL){const full=lbo&&lbo.b.contains(l.h),v=full?0:away(l.e,h);l.v=v+(l.far?h*l.far+(l.o&&Math.abs(l.j-l.o.i)*h*.2):0)+(l.turn?l.turn()*h*.12:0)+(lbo&&!full?h*9:0);
   if(v>h*(small?4:6)&&!full){if(l.cv||l.job)dropV(l);l.gn=-1;continue}if(v>near&&!l.cv&&!l.job)continue;
   if(l.gn!==gnV){l.gn=gnV;const g=l.g=l.geo(),k=g?[g.W,g.H,g.z.toFixed(5),g.x.toFixed(2),g.y.toFixed(2)].join():'';if(k!==l.k){if(!g){dropV(l);continue}if(l.job)l.job.stop();l.k=k;l.job=null;if(l.cv&&!l.o)l.cv.style.width=l.cv.style.height='100%';l.want=true}}
@@ -342,12 +346,12 @@ const foldAt=()=>{if(!F.z||fv>0)return null;const G=foldG(),{w,h}=G,near=(a,b)=>
  if(gw===1){if(ga.t<1)return null;const c=VD.g_shut.c,z=G.gzz*891.5/(3057+535.1);return{d:VD['g_'+['shut','open','half'][gate.i]],z,L:w/2-G.cgx*G.gzz,U:h/2-G.cgy*G.gzz,c}}
  if(gw)return null;if(!F.th&&near(F.z,G.z0))return{d:VD.plan,z:847*PK*F.z/(VD.plan.c[2]-VD.plan.c[0]),L:F.ox+PX*F.z,U:F.oy+(HY-511.65*PK)*F.z,c:VD.plan.c};
  if(F.rev>=1&&near(F.z,G.z1))return{d:VD.section,z:846.85*F.z/(VD.section.c[2]-VD.section.c[0]),L:F.ox,U:F.oy,c:VD.section.c};return null};
-const seenV=()=>{const o=[],full=lbo&&lbo.b;for(const l of VL){if(!l.cv||!l.g||(l.o&&!l.on)||(full?!full.contains(l.h):l.v>0))continue;const r=l.cv.getBoundingClientRect();if(r.width<4)continue;const k=l.cv.width/r.width,z=l.g.z/k,s=r.width/l.cv.offsetWidth;
-  o.push({id:l,d:l.d,z,x:l.g.x-r.left/z,y:l.g.y-r.top/z,r:[r.left,r.top,r.right,r.bottom],put(cv,a,b,w,h){cv.className='vc';Object.assign(cv.style,{left:l.cv.offsetLeft+(a-r.left)/s+'px',top:l.cv.offsetTop+(b-r.top)/s+'px',width:w/s+'px',height:h/s+'px'});l.cv.after(cv)}})}
+const seenV=()=>{const o=[],full=lbo&&lbo.b;for(const l of VL){if(!l.cv||!l.g||(l.o&&!l.on)||(full?!full.contains(l.h):l.v>0)||(l.h.className.includes('lay')&&getComputedStyle(l.h).opacity==='0'))continue;const r=l.cv.getBoundingClientRect();if(r.width<4)continue;const k=l.cv.width/r.width,z=l.g.z/k,R=l.h.getBoundingClientRect(),s=R.width/l.h.offsetWidth;
+  o.push({id:l,d:l.d,z,x:l.g.x-r.left/z,y:l.g.y-r.top/z,r:[r.left,r.top,r.right,r.bottom],put(cv,a,b,w,h){cv.className='vc';Object.assign(cv.style,{left:(a-R.left)/s+'px',top:(b-R.top)/s+'px',width:w/s+'px',height:h/s+'px'});l.cv.after(cv)}})}
  const f=full?null:foldAt();if(f){const r=secp.getBoundingClientRect(),z=f.z,c=f.c,L=r.left+f.L,U=r.top+f.U;o.push({id:'fold',key:[f.L,f.U,z].join(),d:f.d,z,x:c[0]-L/z,y:c[1]-U/z,r:[Math.max(r.left,L),Math.max(r.top,U),Math.min(r.right,L+(c[2]-c[0])*z),Math.min(r.bottom,U+(c[3]-c[1])*z)],put(cv,a,b,w,h){cv.className='vc';Object.assign(cv.style,{left:a-r.left-secp.clientLeft+'px',top:b-r.top-secp.clientTop+'px',width:w+'px',height:h+'px'});ov.before(cv)}})}
  return o};
 const dropP=q=>{for(let i=PZ.length;i--;)if(!q||PZ[i]===q){const p=PZ.splice(i,1)[0];if(p.job)p.job.stop();if(p.cv)offV(p.cv)}};
-function pinV(){const s=vv.scale;if(s<1.04||!VTD.can){dropP();return}const L=vv.offsetLeft,U=vv.offsetTop,W=vv.width,H=vv.height,k=Math.min(dpx()*s,Math.sqrt((small?5.5e6:16e6)/(W*H*1.5))),live=new Set();
+function pinV(){const s=vv.scale,hz=s<1.04?1:s;if(hz!==hgz){hgz=hz;hga=-1}if(s<1.04||!VTD.can){dropP();return}const L=vv.offsetLeft,U=vv.offsetTop,W=vv.width,H=vv.height,k=Math.min(dpx()*s,Math.sqrt((small?5.5e6:16e6)/(W*H*1.5))),live=new Set();
  for(const e of seenV()){live.add(e.id);const cut=m=>[Math.max(e.r[0],L-m*W),Math.max(e.r[1],U-m*H),Math.min(e.r[2],L+W+m*W),Math.min(e.r[3],U+H+m*H)],n=cut(0);if(n[2]-n[0]<2||n[3]-n[1]<2){live.delete(e.id);continue}
   const u=q=>[e.x+q[0]/e.z,e.y+q[1]/e.z,e.x+q[2]/e.z,e.y+q[3]/e.z],have=PZ.find(p=>p.id===e.id&&p.d===e.d),v=u(n);if(have&&Math.abs(have.k/(k*e.z)-1)<.03&&have.u[0]<=v[0]+.01&&have.u[1]<=v[1]+.01&&have.u[2]>=v[2]-.01&&have.u[3]>=v[3]-.01)continue;
   const b=cut(.11),w=Math.round((b[2]-b[0])*k),h=Math.round((b[3]-b[1])*k),p={id:e.id,d:e.d,key:e.key,k:k*e.z,u:u(b)};PZ.filter(q=>q.id===e.id&&!q.cv).forEach(dropP);PZ.push(p);
@@ -364,7 +368,7 @@ const NS='http://www.w3.org/2000/svg',ln=[];let LS=0,LT=0,maxY=0;
 $$('[data-l]').forEach(el=>{const sv=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');sv.setAttribute('class','ln');sv.setAttribute('aria-hidden','true');sv.append(p);el.append(sv);ln.push({el,p})});
 [[ct,{ct:true}],[cvp,{desk:true,cv:true}],[cvp,{cover:true}]].forEach(([el,k])=>{const sv=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');sv.setAttribute('class','ln');sv.setAttribute('aria-hidden','true');sv.append(p);el.append(sv);ln.unshift({el,p,...k})});ct.dataset.x='L';cvp.dataset.x='R';
 // where everything sits is measured once, not while the page scrolls
-const spots=new Map(),at_=e=>{let q=spots.get(e);if(!q){const r=e.getBoundingClientRect();spots.set(e,q={t:r.top+scrollY,l:r.left,w:r.width,h:r.height})}return q};
+const spots=new Map(),at_=e=>{let q=spots.get(e);if(!q){const o=ZM.find(o=>o.el.contains(e)),r=(o?o.el:e).getBoundingClientRect();spots.set(e,q={t:r.top+scrollY,l:r.left,w:r.width,h:r.height})}return q};
 function layLine(){const w=document.documentElement.clientWidth,cs=getComputedStyle(document.documentElement),un=small?1:unit(),m=small?18:28*un,g=small?12:14*un;
  const X=o=>{if(o.ct)return small?w-m/2:m/2;const l=o.el.dataset.l||o.el.dataset.x;if(l==='L')return m/2;if(l==='R'||o.cover)return w-m/2;if(small)return l==='C'?w-m/2:m/2;if(l==='C')return $('.c3',o.el).getBoundingClientRect().left;const f=$('.plate,.pl,.tt,.vw,.dr',o.el).getBoundingClientRect();return f.left-g*.9};
  const off=scrollY;let y0=0,tot=0;

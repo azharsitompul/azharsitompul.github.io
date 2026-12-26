@@ -189,8 +189,8 @@ section:not(.here) :is(.mar,.frc,.mvr,.noise path,.walk,.cars path,.clash){anima
 
 /* hinge and piston */
 #hg .box{overflow:visible}.tl.m{transform:translateY(-.61em)}.fine>*,.fine g>*{vector-effect:non-scaling-stroke;stroke-width:.8px}
-.hgv{position:absolute;left:0;top:0;width:100%;aspect-ratio:3000/2059}.hgv>*{position:absolute;left:0;top:0;width:100%!important;height:100%!important}
-.rc{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;clip-path:circle(50%)}.rc>*{position:absolute;left:-.6%;top:-.6%;width:101.2%!important;height:101.2%!important}.rc::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #1a1a1a}
+.hgv{position:absolute;left:0;top:0;width:100%;aspect-ratio:51/35}.hgv>*{position:absolute;left:0;top:0}.hgv>img{width:100%!important;height:100%!important}
+.rc{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;clip-path:circle(50%)}.rc>*{position:absolute;left:0;top:0}.rc>img{width:100%!important;height:100%!important}.rc::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #1a1a1a}
 @media (max-width:820px),(max-aspect-ratio:1/1){.rds{grid-template-columns:1fr;gap:18px}.rd{display:grid;grid-template-columns:62fr 38fr;align-items:center;gap:16px}.rd:nth-child(2){grid-template-columns:38fr 62fr}.rd:nth-child(2) .rc{order:2}.rd:nth-child(2) figcaption{text-align:right}.rd figcaption{margin:0;font-size:14px}}
 
 /* road plan */
@@ -205,7 +205,7 @@ s.hs{height:14px;width:26px;background:#e4ebfb;border:1px solid var(--blue)}s.cn
 @media (max-width:820px),(max-aspect-ratio:1/1){.bk3{margin-top:14px}.bk3 button{min-height:44px;font-size:16px;padding:.2em 0 1em}.bk4{grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:4px}.bk4 .key:last-child{order:-1}.bk4 .key:first-child{order:-2}.bk4 .key{font-size:12.5px;gap:.5em}.bk4 .key li{gap:.6em}.bk4 figure{width:100%;font-size:12.5px}.bk4 figure:nth-of-type(2) figcaption{text-align:right}}
 
 /* the bench: solid, dashed, dust, bench */
-.dust,.dust canvas{position:absolute}.dust canvas{left:0;top:0;width:100%;height:100%}.dust{pointer-events:none}.bf,.of{transition:opacity 1.4s}.sheet.live4 .bf,.sheet.live4 .of{visibility:hidden}
+.dust{position:absolute;inset:0;pointer-events:none}.dust canvas{position:absolute}.bf,.of{transition:opacity 1.4s}
 .sheet[data-i="1"] .of{opacity:.38}.sheet[data-i="2"] .bf,.sheet[data-i="2"] .of,.sheet[data-i="3"] .bf,.sheet[data-i="3"] .of{opacity:0}
 .old,.ald{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.old path{stroke-linecap:round;stroke-linejoin:round;transition:stroke-dasharray .9s}.old .a{stroke:#3c3c3c;stroke-width:.78;stroke-dasharray:8.35 0}.old .b{stroke:#6a6a6a;stroke-width:.4;stroke-dasharray:6.27 0}
 .sheet[data-i="1"] .old .a,.sheet[data-i="2"] .old .a,.sheet[data-i="3"] .old .a{stroke-dasharray:5.22 3.13}.sheet[data-i="1"] .old .b,.sheet[data-i="2"] .old .b,.sheet[data-i="3"] .old .b{stroke-dasharray:3.49 2.78}
@@ -238,10 +238,17 @@ s.hs{height:14px;width:26px;background:#e4ebfb;border:1px solid var(--blue)}s.cn
 
 /* drawings that the page draws itself: they lie over the still picture and come up in a breath */
 .vc{position:absolute;display:block;transition:opacity .22s}.vc.new{opacity:0}
-.sheet>.vz{opacity:0;transition:opacity .3s .28s}.sheet>.vz.on{opacity:1;transition:opacity .35s .5s}.sheet>.vz.new{opacity:0}
+.gone{opacity:0;transition:opacity .01s .22s}
+.sheet .vz{opacity:0;transition:opacity .3s .28s}.sheet .vz.on{opacity:1;transition:opacity .35s .5s}.sheet .vz.new{opacity:0}.vw .gz{opacity:0;transition:opacity .01s .22s}
+/* names around a detail that have other places on a phone */
+.nl.nn{display:none}@media (max-width:820px),(max-aspect-ratio:1/1){.nl.nn{display:block}.nl.nw{display:none}}
+/* sheets that lie on a drawing */
+.lay{position:absolute;inset:0;pointer-events:none}.lay>img{position:absolute;display:block}
 .pop>.vc{border-radius:50%}
 .sw{position:absolute;inset:0;pointer-events:none}.sw.off canvas{opacity:0}
 .af{position:absolute;inset:0}.af>img{width:100%;height:100%;display:block}
-#lb .sheet>.vz,#lb .sheet>.v0{display:none}
+#lb .sheet .vz,#lb .sheet .v0,#lb .dust{display:none}
 .stk .hr{position:absolute;inset:0;opacity:0;transition:opacity var(--dusk) ease-in-out}.stk .hr>img{opacity:1;transition:none}
-@media (prefers-reduced-motion:reduce){.stk .hr,.vc,.sheet>.vz{transition:none}}
+/* the bench: while the change runs the dust shows the old sheets itself, at rest they lie there */
+.vw .live4 .bf,.vw .live4 .of{opacity:0!important;transition:none}.vw .live4.rest .bf,.vw .live4.rest .of{opacity:1!important}.vw .live4.rest[data-i="1"] .of{opacity:.38!important}.vw .live4.rest .dust{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.stk .hr,.vc,.sheet .vz{transition:none}}

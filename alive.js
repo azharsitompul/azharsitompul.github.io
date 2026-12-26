@@ -38,9 +38,8 @@ ct:{size:[2000,2226],pos:.5,part:.74,rects:[[.336,.3073,.404,.4124]],tex:{A:'rco
 // a candle on the table: its flame and the light around it are never quite still
 cd:{size:[2000,2228],pos:.5,rects:[[.62,.66,.32,.27]],tex:{},fs:`void main(){vec2 p=v*cs+co,d=(p-vec2(.7775,.797))*vec2(1.,1.114);float n=ns(vec2(t*2.1,3.))*.6+ns(vec2(t*6.3,9.))*.4,f=(n-.5)*on;
  float g=exp(-dot(d,d)*130.)*.34+exp(-dot(d,d)*2600.)*.5;vec3 c=vec3(1.,.62,.28)*g*max(0.,.42+f*1.5)*on;gl_FragColor=vec4(c,0.);}`},
-// only the crown and the plants are painted again; everything else is the still drawing underneath
-r4:{size:[2800,1811],pos:.5,cap:2800,part:.58,rects:[[0,0,1,.1],[.7,.03,.205,.5]],tex:{A:'r4.webp',M:'m4.png'},
- fs:`void main(){vec2 p=v*cs+co;float w=texture2D(M,p).g,a=ss(.02,.09,w)*ss(.004,.03,on);vec2 q=p-wind(p,w,.13,.8);gl_FragColor=vec4(texture2D(A,mix(p,q,step(.05,w)*texture2D(M,q).g)).rgb*a,a);}`},
+// the garden of the bench: the crown moves above, the palms and the large leaves stand in front of everything but the tree. m4: how freely each spot of them moves
+r4:{sway:true,tex:{M:'m4.png'},M:'m4.png',A:'r4a',T:'r4p',N:'r4t',parts:[[0,106.3,2869.3,262],[2080,106.3,2690,1280],[680,190,990,620],[1125,106.3,1505,310]],h:1855.7,z:.13,f:.8,w:'texture2D(M,G).g',wn:'ss(.068,0.,Q.y)*ss(0.,.02,G.x)*ss(1.,.98,G.x)',zn:.13,fn:.8},
 // the garden stands in front of the station: each crown moves from its trunk, the grass from the ground
 d4:{sway:true,tex:{},A:'d4b',T:'d4t',N:'d4m',r:[716.67,394.44,2377.78,938.89],o:[258.346,131.449,598.000,196.000],z:0.4935,f:1.1,w:'max(ss(258.,190.,P.y),ss(318.,288.,P.y)*ss(280.,292.,P.y)*.42)'}
 };
