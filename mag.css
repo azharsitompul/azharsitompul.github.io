@@ -327,3 +327,5 @@ s.rx{height:14px;width:26px;background:#cddaf6;border:solid var(--blue);border-w
 #hold{white-space:nowrap;flex:none}
 @media (min-width:821px) and (max-width:1060px) and (min-aspect-ratio:1/1){footer{gap:1.2em}nav{gap:1.25em}nav .me{min-width:0;margin-right:.6em}}
 @media (min-width:821px) and (max-width:880px) and (min-aspect-ratio:1/1){nav .me{display:none}}
+/* page 25: the words stay beside the tall render */
+@media(min-width:821px) and (min-aspect-ratio:1/1){.split>.tx{position:sticky;top:var(--m);align-self:start;height:auto;min-height:0}}
