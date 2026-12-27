@@ -341,3 +341,9 @@ s.rx{height:14px;width:26px;background:#cddaf6;border:solid var(--blue);border-w
 .pls{display:grid;gap:var(--g);align-content:start;min-width:0}.pls .box{position:relative;width:100%}
 @media (min-width:821px) and (min-aspect-ratio:1/1){.sp.open.wh2>.tx{padding-top:calc(var(--T)*1.2 + 12*var(--u))}}
 @media (max-width:820px),(max-aspect-ratio:1/1){.bt{--T:min(15vw,(100vw - var(--m)*2)/(var(--w) + .32))}.bt .tb i{left:calc(var(--m) - var(--x) + .13em)}.bt .tw i{left:calc(var(--m) - var(--cut) + .13em)}.pls{display:contents}.pls .box:first-child{order:-1}.pls .box+.box{margin-top:-4px}}
+/* the cover: the title stands on the last line of the drawing (book: 100 pt, left edge of the letters 28.3, foot of the letters 805) and comes in from the edge while the lines are drawn */
+.cv .cvb{--f:calc(100*var(--u));--b:calc(805*var(--u));position:absolute;left:0;top:calc(var(--b) - var(--f)*.964);width:100%;height:1.2em;margin:0;overflow:hidden;pointer-events:none;font-size:var(--f);line-height:1.2;letter-spacing:-.02em;white-space:nowrap;color:var(--blue)}
+.cvb,.bt,.cv h1{font-optical-sizing:none}.cv .cvt p{white-space:nowrap}.cvb b{position:absolute;left:calc(100%*28.3/1191 - .063em);font-weight:700;animation:cvin 1.7s cubic-bezier(.2,.7,.1,1) .5s both}@keyframes cvin{from{transform:translate3d(-112%,0,0)}}@media (prefers-reduced-motion:reduce){.cvb b{animation:none}}
+@media (min-width:821px) and (min-aspect-ratio:1/1){.cvt{bottom:auto;width:calc(100vw*301/1191 - var(--m)*.6);top:calc(809*var(--u));transform:translateY(-100%)}}
+@media (max-width:820px),(max-aspect-ratio:1/1){.cv .cvb{--f:calc((100vw - 18px)/8.73);--b:calc((100svh - var(--foot) - 120px)/842*805)}.cvb b{left:calc((100vw - 18px)*28.3/873 - .063em)}}
+s.shq{background:color-mix(in srgb,var(--blue) 40%,transparent)}s.d1{background:var(--c)}.tl.dg{color:#464646}

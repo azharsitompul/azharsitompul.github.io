@@ -162,7 +162,8 @@ const sch=rt('c',0,W8,[[605.6,667.8],[605.6,612.2],[534.42,612.2]],[0,.6],[1,.51
  +sd.map(m=>rt('c',336.2,W8,m([[572.148,365.06],[500.4,365.06],[500.4,298.452]]),[0,.377],[1,.282])+rt('c',472.4,W4,m([[496.148,296.326],[522.726,296.326],[522.726,284.32]]),[0,.279],[1,.258])+ar('c',511,.254,...m([[520.6,267.6],[520.6,284.32],[530.24,284.32]]))).join('')
  +rt('c',198.5,W8,[[639.052,502.771],[711.7,502.771],[711.7,456.02]],[0,.462],[1,.388])+rt('c',126.8,W8,[[650.5,585.928],[711.7,585.928],[711.7,632.68]],[0,.526],[1,.46])
  +ar('c',126.8,.513,[534.42,602.56],[517.7,612.2],[534.42,621.84])+ar('c',361.3,.354,[566.76,335.72],[576.4,319],[586.04,335.72])+ar('c',361.3,.354,[625.16,335.72],[634.8,319],[644.44,335.72])+ar('c',317.9,.388,[702.06,456.02],[711.7,439.3],[721.34,456.02])+ar('c',234.7,.46,[702.06,632.68],[711.7,649.4],[721.34,632.68]);
-const pub=rt('p',0,W8,[[821.65,657.8],[821.65,587],[737.352,587],[737.352,562],[690,562]],[0,.6],[1,.419])+rt('p',227.45,W8,[[690,562],[643.4,562],[643.4,635.5],[613,635.5]],[0,.419],[1,.306])+rt('p',392.65,W8,[[598.3,635.5],[549.72,635.5]],[0,.293],[1,.25])+ar('p',441.2,.25,[549.72,625.86],[533,635.5],[549.72,645.14]);
+// the town's route is one solid line since 27 December
+const pub=rt('p',0,W8,[[821.65,657.8],[821.65,587],[737.352,587],[737.352,562],[643.4,562],[643.4,635.5],[549.72,635.5]],[0,.6],[1,.6])+ar('p',441.2,.6,[549.72,625.86],[533,635.5],[549.72,645.14]);
 // section marks, UP and the names of the gates
 const mk=(n,x,y)=>`<g transform="translate(${x-315.35} ${y-28.35})"><path d="M-8.58 0H8.58L0 -8.58Z" fill="#1a1a1a"/><circle r="6" fill="#fff" stroke="#1a1a1a" stroke-width=".57"/><text y="3.27" font-size="9" font-weight="500" text-anchor="middle">${n}</text></g>`;
 const nam=(t,x,y,z,k=0)=>`<text x="${x-315.35}" y="${y-28.35}" style="font-size:calc(${z}px*var(--tq,1));transform:translateX(calc((1 - var(--tq,1))*${k}px))">${t}</text>`;
@@ -202,7 +203,7 @@ function drawFold(P,dt){const p=Math.min(1,P/.66),G=foldG(),{w,h,d,z0,z1}=G;gT=g
  if(!secp.classList.contains('ready')){const ns=p>.63&&gw<.35;secp.classList.toggle('ns',ns);secp.style.backgroundSize=ns?`${846.85*z1}px auto`:small?`${847*PK*z0}px auto`:'';secp.style.backgroundPosition=ns?`${o1[0]}px 0`:small?`${G.o0[0]+PX*z0}px ${G.o0[1]+(HY-511.65*PK)*z0}px`:''}
  F={z,ox,oy,th,ip:Math.max(ip,1e-6),rev,life,t:T,cutp:ss(.36,.42,p),poche:ss(.0,.1,fe)};if(sec&&gq<1)sec.draw(F);
  const pa=1-ss(.25,.31,p),q=PK*z;oP.setAttribute('transform',`translate(${ox+PX*z} ${oy+(HY-511.65*PK)*z}) scale(${q})`);oP.style.opacity=pa;oP.style.display=pa?'':'none';
- const gs1=ss(-.03,.05,p),gp=ss(.075,.155,p),cd=still?0:T*9,gl={p:gp,c:gs1,s:gs1};grow.forEach(({p:e,c,o,L})=>{const n=gl[c]*RL[c]-o+.01,f=((o-cd)%7.087+7.087)%7.087;if(n<L){e.style.strokeDasharray=n>0?dl(n,f):'0 9999';e.style.strokeDashoffset=0}else{e.style.strokeDasharray='4.252 2.835';e.style.strokeDashoffset=f}});
+ const gs1=ss(-.03,.05,p),gp=ss(.075,.155,p),cd=still?0:T*9,gl={p:gp,c:gs1,s:gs1};grow.forEach(({p:e,c,o,L})=>{const n=gl[c]*RL[c]-o+.01;if(c=='p'){e.style.strokeDasharray=n<=0?'0 9999':n<L?n.toFixed(2)+' 9999':'none';e.style.strokeDashoffset=0;return}const f=((o-cd)%7.087+7.087)%7.087;if(n<L){e.style.strokeDasharray=n>0?dl(n,f):'0 9999';e.style.strokeDashoffset=0}else{e.style.strokeDasharray='4.252 2.835';e.style.strokeDashoffset=f}});
  // while the town walks in, the other two routes step back for a moment
  const bk_=1-.5*Math.sin(Math.PI*gp);$('.sv',oP).style.opacity=bk_;$('.sc',oP).style.opacity=bk_;heads.forEach(({p:e,c,o})=>e.style.opacity=gl[c]*RL[c]+.02>o?1:0);
  // the names keep the size of the book on the plan, but never get larger than the text beside it or too small to read
