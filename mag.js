@@ -406,6 +406,7 @@ $$('[data-l]').forEach(el=>{const sv=document.createElementNS(NS,'svg'),p=docume
 [[ct,{ct:true}],[cvp,{desk:true,cv:true}],[cvp,{cover:true}]].forEach(([el,k])=>{const sv=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');sv.setAttribute('class','ln');sv.setAttribute('aria-hidden','true');sv.append(p);el.append(sv);ln.unshift({el,p,...k})});ct.dataset.x='L';cvp.dataset.x='R';
 // where everything sits is measured once, not while the page scrolls
 const spots=new Map(),at_=e=>{let q=spots.get(e);if(!q){const o=ZM.find(o=>o.el.contains(e)),r=(o?o.el:e).getBoundingClientRect();spots.set(e,q={t:r.top+scrollY,l:r.left,w:r.width,h:r.height})}return q};
+const BT=$$('.bt').map(e=>({e,el:e.parentNode,i:$$('i',e),s:$('s',e),q:-1}));
 function layLine(){const w=document.documentElement.clientWidth,cs=getComputedStyle(document.documentElement),un=small?1:unit(),m=small?18:28*un,g=small?12:14*un;
  const X=o=>{if(o.ct)return small?w-m/2:m/2;const l=o.el.dataset.l||o.el.dataset.x;if(l==='L')return m/2;if(l==='R'||o.cover)return w-m/2;if(small)return l==='C'?w-m/2:m/2;if(l==='C')return $('.c3',o.el).getBoundingClientRect().left;const f=$('.plate,.pl,.tt,.vw,.dr',o.el).getBoundingClientRect();return f.left-g*.9};
  const off=scrollY;let y0=0,tot=0;
@@ -421,10 +422,13 @@ function layLine(){const w=document.documentElement.clientWidth,cs=getComputedSt
    o.map=[[s,0],[ye-R,v],[ye+R,v+h],[yc-R2,v+h+u],[yc,v+h+u+z]];len=v+h+u+z}
   else if(Math.abs(xn-x)<2){d+=`V${H}`;o.map=[[s,base],[H,base+H-s]];len+=H-s;y0=0}
   else{const D=xn-x,sg=Math.sign(D),R=Math.min(Math.abs(D)*.45,small?14:40*un),yb=Math.max(s+R,o.el.classList.contains('sp0')?H*.5:o.cv?H+7*un:H-(small?20:g*1.15));d+=`V${yb-R}Q${x} ${yb} ${x+sg*R} ${yb}H${xn-sg*R}Q${xn} ${yb} ${xn} ${yb+R}`;const v=yb-R-s,h=Math.abs(D)-2*R+R*3.246;o.map=[[s,base],[yb-R,base+v],[yb+R,base+v+h]];len+=v+h;y0=yb+R-H}
-  o.p.setAttribute('d',d);o.n=len;o.at=tot;tot+=len});LT=tot;drawLine(0,true)}
+  o.p.setAttribute('d',d);o.n=len;o.at=tot;tot+=len});LT=tot;
+ // where a title lies: the edge of the picture (cut), the blue line that it comes from (x), and the stretch of the line that pushes it (a to z)
+ BT.forEach(b=>{const r=b.el.getBoundingClientRect(),p=$('.pl,.box',b.el).getBoundingClientRect(),x=m/2+(small?1.6:Math.max(3,3.69*un)/2),T=b.e.offsetHeight,Y=p.top+off,S=b.e.style;S.top=p.top-r.top+'px';S.setProperty('--x',x+'px');S.setProperty('--cut',p.left-r.left+'px');S.setProperty('--end',r.right-p.right+'px');b.w=b.i[0].offsetWidth+b.i[0].offsetLeft+4;b.a=lenAt(Y+T*.25);b.z=Math.max(b.a+1,lenAt(Y+T*.25+innerHeight*.4));b.q=-1});drawLine(0,true)}
 const lenAt=y=>{let v=0;for(const o of ln){if(!o.n)continue;const t=y-o.top,q=o.map;if(t<q[0][0])break;v=o.at+q[0][1];for(let i=1;i<q.length;i++)if(t>q[i-1][0])v=o.at+mix(q[i-1][1],q[i][1],cl((t-q[i-1][0])/(q[i][0]-q[i-1][0]||1)))}return v};
 function drawLine(dt,all){const first=!still&&performance.now()-born<(small?2280:2100)&&scrollY<40,to=first?0:lenAt(scrollY+innerHeight*(scrollY>maxY-4?1.2:.74));if(still||Math.abs(to-LS)>innerHeight*9)LS=to;else LS+=(to-LS)*Math.min(1,dt*5.5);
- for(const o of ln){if(!o.n)continue;const a=cl(LS-o.at,0,o.n);if(all||a!==o.a){const act=a>0&&a<o.n;if(act!==o.act){o.act=act;o.p.parentNode.classList.toggle('act',act)}o.a=a;if(o.ct)continue;o.p.style.strokeDasharray=a>=o.n?'none':`${a} ${o.n+60}`;o.p.style.visibility=a>0?'':'hidden'}}}
+ for(const o of ln){if(!o.n)continue;const a=cl(LS-o.at,0,o.n);if(all||a!==o.a){const act=a>0&&a<o.n;if(act!==o.act){o.act=act;o.p.parentNode.classList.toggle('act',act)}o.a=a;if(o.ct)continue;o.p.style.strokeDasharray=a>=o.n?'none':`${a} ${o.n+60}`;o.p.style.visibility=a>0?'':'hidden'}}
+ for(const b of BT){const q=still?1:cl((LS-b.a)/(b.z-b.a));if(q===b.q)continue;b.q=q;const d=(1-q)**2.2*b.w;b.e.style.visibility=q>0?'':'hidden';b.i.forEach(i=>i.style.transform=d?`translate3d(${-d}px,0,0)`:'');b.s.style.opacity=q}}
 
 /* ---------- mood: sheets of grey and black fade in behind a stretch of the page; nothing else changes colour ---------- */
 const root=document.documentElement,foot=$('footer');
@@ -459,7 +463,7 @@ function fetchAhead(){const h=innerHeight;while(flying<4&&toGet.length){let b=0,
 
 /* ---------- running foot and clock ---------- */
 const secs=$$('[data-f]'),fol=$('#folio'),nav=$$('nav a');let sy0=-1;
-const layout=()=>{small=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches;sy0=-1;hgc.forEach(o=>o.w=0);hga=-1;spots.clear();maxY=root.scrollHeight-innerHeight;$$('.spr>.tx,.wh2>.tx').forEach(e=>e.style.setProperty('--st',Math.min(24,innerHeight-58-e.offsetHeight)+'px'));ZM.forEach(o=>setZ(o,true));hosts.forEach(p=>stillFit(p.el));layLine();moveV();dirty=true};let dirty=true,cur=secs[0],rd=0,fc=0,lastS=-1e4,slow=16,Ps=-1,hidden=false;addEventListener('resize',layout);{let w=0,h=0;const m=$('main');new ResizeObserver(()=>{if(m.offsetWidth!==w||m.offsetHeight!==h){w=m.offsetWidth;h=m.offsetHeight;layout()}}).observe(m)}document.fonts&&document.fonts.ready.then(layout);layout();
+const layout=()=>{small=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches;sy0=-1;hgc.forEach(o=>o.w=0);hga=-1;spots.clear();maxY=root.scrollHeight-innerHeight;$$('.spr>.tx,.wh2>.tx').forEach(e=>e.style.setProperty('--st',Math.min(24-(e.parentNode.matches('.open')?parseFloat(getComputedStyle(e).paddingTop):0),innerHeight-58-e.offsetHeight)+'px'));ZM.forEach(o=>setZ(o,true));hosts.forEach(p=>stillFit(p.el));layLine();moveV();dirty=true};let dirty=true,cur=secs[0],rd=0,fc=0,lastS=-1e4,slow=16,Ps=-1,hidden=false;addEventListener('resize',layout);{let w=0,h=0;const m=$('main');new ResizeObserver(()=>{if(m.offsetWidth!==w||m.offsetHeight!==h){w=m.offsetWidth;h=m.offsetHeight;layout()}}).observe(m)}document.fonts&&document.fonts.ready.then(layout);layout();
 function onScroll(){const y=scrollY+innerHeight*.5;let c=secs[0];for(const s of secs)if(at_(s).t<y)c=s;const f=String(c===fold&&gT?17:c===turn&&at_(ct).t<y?2:c.dataset.f);if(c!==cur||f!==fol.textContent){cur=c;fol.textContent=f;nav.forEach(a=>{const on=a.dataset.n&&a.dataset.n===c.dataset.n;if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');if(on||!c.dataset.n&&a===nav[1]){const p=a.parentNode;if(p.scrollWidth>p.clientWidth+1)p.scrollTo({left:a.offsetLeft-p.offsetLeft-(p.clientWidth-a.offsetWidth)/2,behavior:still?'auto':'smooth'})}})}}
 function foldP(){const q=at_(fold);return cl((scrollY-q.t)/(q.h-innerHeight))};
 // a near page is scrolled to; a far one is simply opened

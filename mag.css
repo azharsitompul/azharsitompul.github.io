@@ -329,3 +329,15 @@ s.rx{height:14px;width:26px;background:#cddaf6;border:solid var(--blue);border-w
 @media (min-width:821px) and (max-width:880px) and (min-aspect-ratio:1/1){nav .me{display:none}}
 /* page 25: the words stay beside the tall render */
 @media(min-width:821px) and (min-aspect-ratio:1/1){.split>.tx{position:sticky;top:var(--m);align-self:start;height:auto;min-height:0}}
+
+/* the large project titles: blue on the paper, white over the picture */
+.open{--T:min(8.4vw,17vh)}.bt{position:absolute;left:0;width:100%;height:1.2em;margin:0;z-index:2;pointer-events:none;font-size:var(--T);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.bt span{position:absolute;top:0;bottom:-.1em;overflow:hidden}.bt i{position:absolute;top:0;font-style:normal;will-change:transform}
+.bt .tb{left:var(--x);width:calc(var(--cut) - var(--x));color:var(--line)}.bt .tb i{left:calc(var(--m) - var(--x) - .05em)}
+.bt .tw{left:var(--cut);right:var(--end);color:#fff}.bt .tw i{left:calc(var(--m) - var(--cut) - .05em)}
+.bt s{position:absolute;left:var(--cut);right:var(--end);top:0;width:auto;margin:0;height:2.24em;opacity:0;background:linear-gradient(rgba(0,0,0,var(--sh)),rgba(0,0,0,var(--sh)) 41%,rgba(0,0,0,calc(var(--sh)*.84)) 56%,rgba(0,0,0,calc(var(--sh)*.5)) 71%,rgba(0,0,0,calc(var(--sh)*.155)) 85%,transparent)}
+#p1{--sh:.2}#p2{--sh:.26}#p3{--sh:.34}#p4{--sh:.42}
+.open .q{font-size:clamp(16px,calc(16.5*var(--u)),26px)}
+.pls{display:grid;gap:var(--g);align-content:start;min-width:0}.pls .box{position:relative;width:100%}
+@media (min-width:821px) and (min-aspect-ratio:1/1){.sp.open.wh2>.tx{padding-top:calc(var(--T)*1.2 + 12*var(--u))}}
+@media (max-width:820px),(max-aspect-ratio:1/1){.bt{--T:min(15vw,(100vw - var(--m)*2)/(var(--w) + .32))}.bt .tb i{left:calc(var(--m) - var(--x) + .13em)}.bt .tw i{left:calc(var(--m) - var(--cut) + .13em)}.pls{display:contents}.pls .box:first-child{order:-1}.pls .box+.box{margin-top:-4px}}
