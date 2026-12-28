@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
+# the drawings of the six hours are not for the small picture beside the search result
+User-agent: Googlebot-Image
+Disallow: /img/t_
+Disallow: /img/td_
+Disallow: /img/tf_
+Allow: /
+
 Sitemap: https://azharsitompul.com/sitemap.xml
