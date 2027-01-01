@@ -46,7 +46,7 @@ ga:{size:[2000,1648],pos:.5,rects:[[.23,0,.44,.53],[.47,.58,.05,.04],[.74,.34,.2
  vec2 o=vec2(ns(F*1.5+vec2(s*.30,s*.11)),ns(F*1.5+vec2(17.-s*.12,s*.27)))*.42+vec2(ns(F*3.7+vec2(5.-s*.42,s*.2)),ns(F*3.7+vec2(s*.24,31.+s*.4)))*.15-.285,q=p+o*vec2(d/asp,d*d)*w*on;
  float g=1.+on*w*(.3+(ns(F*1.1+vec2(40.-s*.34,s*.23))-.5)*1.7);vec3 b=texture2D(B,p).rgb,c=b+(texture2D(A,q).rgb-texture2D(B,q).rgb)*g;float a=ss(.0,.35,w);gl_FragColor=vec4(c*a,a);}`},
 // the garden of the bench: the crown moves above, the palms and the large leaves stand in front of everything but the tree. m4: how freely each spot of them moves
-r4:{sway:true,tex:{M:'m4.png'},M:'m4.png',A:'r4a',T:'r4p',N:'r4t',parts:[[0,106.3,2869.3,262],[2080,106.3,2690,1280],[680,190,990,620],[1125,106.3,1505,310]],h:1855.7,z:.13,f:.8,w:'texture2D(M,G).g',wn:'ss(.068,0.,Q.y)*ss(0.,.02,G.x)*ss(1.,.98,G.x)',zn:.13,fn:.8},
+r4:{sway:true,tex:{M:'m4.png'},M:'m4.png',A:'r4a',T:'r4p',N:'r4t',B:'r4g',O:'r4u',parts:[[0,106.3,2869.3,262],[2080,106.3,2690,1280],[680,190,990,620],[1125,106.3,1505,310]],h:1855.7,z:.13,f:.8,w:'texture2D(M,G).g',wn:'ss(.068,0.,Q.y)*ss(0.,.02,G.x)*ss(1.,.98,G.x)',zn:.13,fn:.8},
 // the garden stands in front of the station: each crown moves from its trunk, the grass from the ground
 d4:{sway:true,tex:{},A:'d4b',T:'d4t',N:'d4m',r:[716.67,394.44,2377.78,938.89],o:[258.346,131.449,598.000,196.000],z:0.4935,f:1.1,w:'max(ss(258.,190.,P.y),ss(318.,288.,P.y)*ss(280.,292.,P.y)*.42)'}
 };

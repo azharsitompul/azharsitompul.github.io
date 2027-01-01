@@ -252,6 +252,9 @@ s.hs{height:14px;width:26px;background:#e4ebfb;border:1px solid var(--blue)}s.cn
 #lb .sheet .vz,#lb .sheet .v0,#lb .dust{display:none}
 .stk .hr{position:absolute;inset:0;opacity:0;transition:opacity var(--dusk) ease-in-out}.stk .hr>img{opacity:1;transition:none}
 /* the bench: while the change runs the dust shows the old sheets itself, at rest they lie there */
+/* the old front stands in full (n); once it is to come down only its dashed outline is left (w), as in the book */
+.old g{transition:opacity .9s}.old .w{opacity:0}.sheet[data-i]:not([data-i="0"]) .old .n{opacity:0}.sheet[data-i]:not([data-i="0"]) .old .w{opacity:1}
+.old .n path{stroke-dasharray:none!important}.old .n .a{stroke-width:.66}.old .n .c{stroke:#505050;stroke-width:.4}.old .n .b{stroke-width:.3}@media (prefers-reduced-motion:reduce){.old g{transition:none}}
 .vw .live4 .bf,.vw .live4 .of{opacity:0!important;transition:none}.vw .live4.rest .bf,.vw .live4.rest .of{opacity:1!important}.vw .live4.rest[data-i="1"] .of{opacity:.38!important}.vw .live4.rest .dust{visibility:hidden}
 /* labels of the book: size and place as on its page, held by their middle, so they stay there when small print grows on a phone */
 .tl.b{line-height:1.4545;transform:translateY(-50%)}.tl.b.r{transform:translate(-100%,-50%)}.tl.b.c{transform:translate(-50%,-50%)}
