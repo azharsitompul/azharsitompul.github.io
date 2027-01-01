@@ -42,7 +42,7 @@ void main(){vec2 P=o.xy+v*o.zw,Q=q.xy+v*q.zw,G=g.xy+v*g.zw;float w=${sc.w};vec2 
  o.draw=()=>{if(!o.ready)return;const C=l0.d.c,k=sc.o?sc.o[2]/(R0[2]-R0[0]):1;gl.uniform1f(u.t,o.t);gl.uniform1f(u.on,o.on*o.up);if(sc.B)gl.uniform1f(u.old,o.age=age());
   for(const p of tx){const w=p.W/p.z,h=p.H/p.z,x=p.x-R0[0],y=p.y-R0[1];gl.viewport(p.l,p.t,p.W,p.H);gl.uniform4f(u.q,x/H0,y/H0,w/H0,h/H0);gl.uniform4f(u.o,(sc.o?sc.o[0]:0)+x*k,(sc.o?sc.o[1]:0)+y*k,w*k,h*k);gl.uniform4f(u.g,(p.x-C[0])/(C[2]-C[0]),(p.y-C[1])/(C[3]-C[1]),w/(C[2]-C[0]),h/(C[3]-C[1]));gl.uniform2f(u.m,...p.m);
    p.q.forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+(i>2?i+2:i));gl.bindTexture(X,t)});gl.drawArrays(gl.TRIANGLES,0,3)}};
- o.off=()=>el.classList.contains('off');o.turn=()=>{if(sc.B&&o.ready&&o.age!==age())o.draw()};
+ o.off=()=>el.classList.contains('off');o.seen=()=>tx.map(p=>[p.x,p.y,p.x+p.W/p.z,p.y+p.H/p.z]);o.turn=()=>{if(sc.B&&o.ready&&o.age!==age())o.draw()};
  o.step=dt=>{o.t+=dt;if(sc.B)now+=Math.max(-dt/1.4,Math.min(dt/1.4,goal()-now));o.up=Math.min(1,o.up+dt/.9);o.draw()};
  const io=new IntersectionObserver(e=>o.visible=e[e.length-1].isIntersecting,{rootMargin:'80px'});io.observe(el);SWAYS.push(o);
  o.dispose=()=>{halt();io.disconnect();SWAYS.splice(SWAYS.indexOf(o),1);o.ready=false;o.gone=true;el.classList.remove('ready');cv.remove();const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()};return o}

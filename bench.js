@@ -9,15 +9,15 @@ WAS=`float was(vec2 q,float p){float n=.5*ns(q*1.3)+.32*ns(q*.3+7.)+.18*h2(floor
    At rest the sheets of the page itself show; the two agree point for point. */
 function benchView(el){
  if(!VTD.can)return null;const cv=document.createElement('canvas');el.append(cv);const gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true});if(!gl){cv.remove();return null}
- const C=VD.r4.c,PT=(C[2]-C[0])/BR[2],FU=[(BU[0]-BR[0])*PT+C[0],(BU[1]-BR[1])*PT+C[1],(BU[0]+BU[2]-BR[0])*PT+C[0],C[3]],page=p=>[BR[0]+(p.x-C[0])/PT,BR[1]+(p.y-C[1])/PT,p.W/p.z/PT,p.H/p.z/PT],sheet_=el.parentNode,l0=VL.find(l=>l.h===sheet_),PIC=['r4b','r4o'],SW=()=>{const s=SWAYS.find(s=>s.name==='r4');return s&&s.ready?s:null},N=small_()?5200:7600;
+ const C=VD.r4.c,PT=(C[2]-C[0])/BR[2],FU=[(BU[0]-BR[0])*PT+C[0],(BU[1]-BR[1])*PT+C[1],(BU[0]+BU[2]-BR[0])*PT+C[0],C[3]],page=p=>[BR[0]+(p.x-C[0])/PT,BR[1]+(p.y-C[1])/PT,p.W/p.z/PT,p.H/p.z/PT],page1=(x,y)=>[BR[0]+(x-C[0])/PT,BR[1]+(y-C[1])/PT],sheet_=el.parentNode,l0=VL.find(l=>l.h===sheet_),PIC=['r4b','r4o'],SW=()=>{const s=SWAYS.find(s=>s.name==='r4');return s&&s.ready?s:null},N=small_()?5200:7600;
  let key='',gn=-1,jobs=[],tx=null,fr=null,R=null;
  const o={ready:false,gone:false,p:0,f:0};let P1,P2,u1,u2,q1,q2;
  // when a spot of the old front lets go, and when a spot of the new work is reached (0 to 1)
  const D=(x,y)=>.09+.34*cl_((714-x)/290),A=(x,y)=>{const d=y-(.6116*(x-427.46)+265.8);return d<9?.42+.22*cl_((690-x)/310)+.22*cl_(-d/130):x>714&&y>455?.52:.24+.3*cl_(Math.hypot(x-690,y-480)/130)};
  const sh=(ty,s)=>{const x=gl.createShader(ty);gl.shaderSource(x,s);gl.compileShader(x);return x},pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision highp float;'+f));gl.linkProgram(p);return p};
  P1=pr('attribute vec2 a;uniform vec4 U,B;varying vec2 q,t;void main(){q=a;t=(a-B.xy)/B.zw;vec2 c=(a-U.xy)/U.zw;gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0.,1.);}',
-  NOISE+WAS+`varying vec2 q,t;uniform sampler2D T;uniform float p,f,m,w;
-  void main(){if(m<.5&&w>.5){vec2 u=vec2((q.x-28.2)*${PT.toFixed(5)},(q.y-28.35)*${PT.toFixed(5)}+106.3);if(${SCENES.r4.parts.map(r=>`(u.x>=${r[0].toFixed(1)}&&u.y>=${r[1].toFixed(1)}&&u.x<=${r[2].toFixed(1)}&&u.y<=${r[3].toFixed(1)})`).join('||')})discard;}
+  NOISE+WAS+`varying vec2 q,t;uniform sampler2D T;uniform float p,f,m;uniform vec4 C[4];
+  void main(){if(m<.5){for(int i=0;i<4;i++){vec4 c=C[i];if(q.x>=c.x&&q.y>=c.y&&q.x<=c.z&&q.y<=c.w)discard;}}
    if(m<.5){gl_FragColor=texture2D(T,t)*(1.-was(q,p));return;}
    float n=.5*ns(q*1.3)+.32*ns(q*.3+7.)+.18*h2(floor(q*2.3)),k=.09+.34*clamp((714.-q.x)/290.,0.,1.)+(n-.5)*.13;
    gl_FragColor=texture2D(T,t)*(1.-smoothstep(k-.012,k+.012,p))*(1.-.62*f);}`);
@@ -38,7 +38,7 @@ function benchView(el){
  const grains=()=>{if(o.gone)return;for(const e=Math.min(N,i+500);i<e;i++){const r=rnd(),a=r<.44?(rnd()<.55?rod():F.gate()):r<.86?F.wall():F.bin(),b=r<.27?G.seat():r<.44?G.back():r<.86?G.step():G.bin(),d=D(...a)+(rnd()-.5)*.1,e=Math.max(A(...b)+(rnd()-.6)*.09,d+.2);v.set([a[0],a[1],b[0],b[1],d,Math.min(e,.95),rnd(),rnd()],i*8)}if(i<N)return later(grains);
   q2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q2);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);done()};later(grains);
  later(()=>{if(o.gone)return;if(pc&&!(gl.getProgramParameter(P1,pc.COMPLETION_STATUS_KHR)&&gl.getProgramParameter(P2,pc.COMPLETION_STATUS_KHR)))return false;for(const p of[P1,P2])if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.error('bench',gl.getProgramInfoLog(p));return}
-  u1={};for(const n of['U','B','T','p','f','m','w'])u1[n]=gl.getUniformLocation(P1,n);u2={};for(const n of['U','p','z'])u2[n]=gl.getUniformLocation(P2,n);done()});
+  u1={};for(const n of['U','B','T','p','f','m','C'])u1[n]=gl.getUniformLocation(P1,n);u2={};for(const n of['U','p','z'])u2[n]=gl.getUniformLocation(P2,n);done()});
  // one picture, in strips
  const X=gl.TEXTURE_2D,sheet=(d,p)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(X,t);gl.texImage2D(X,0,gl.RGBA,p.W,p.H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(X,a,b);
   const j=VTD.draw(d,p.x,p.y,p.z,p.W,p.H,{prio:()=>(l0?l0.v:0)+220,each(b,y){if(o.gone)return;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(X,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texSubImage2D(X,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,b)}});jobs.push(j);return j.p.then(()=>t)};
@@ -48,11 +48,13 @@ function benchView(el){
   Promise.all(ps.map((p,i)=>sheet(VD[PIC[i]],p))).then(q=>{if(o.gone||key!==k)return q.forEach(t=>gl.deleteTexture(t));jobs=[];const first=!tx;if(tx)tx.forEach(t=>gl.deleteTexture(t));tx=q;fr=page(g);R=ps.map(page);cv.width=g.W;cv.height=g.H;Object.assign(cv.style,g.css);o.w=g.W/fr[2];
    q1=q1||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(R.flatMap(([x,y,w,h])=>[x,y,x+w,y,x,y+h,x+w,y+h])),gl.STATIC_DRAW);first?done():o.ready&&o.draw()},()=>{})};
  o.draw=()=>{gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(o.p>=1)return;
-  gl.useProgram(P1);gl.bindBuffer(gl.ARRAY_BUFFER,q1);const a=gl.getAttribLocation(P1,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.uniform4fv(u1.U,fr);gl.uniform1f(u1.p,o.p);gl.uniform1f(u1.f,o.f);{const s=SW();gl.uniform1f(u1.w,s&&!s.off()?1:0)}
-  tx.forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(X,t);gl.uniform4fv(u1.B,R[i]);gl.uniform1i(u1.T,i);gl.uniform1f(u1.m,i);gl.drawArrays(gl.TRIANGLE_STRIP,i*4,4)});
+  gl.useProgram(P1);gl.bindBuffer(gl.ARRAY_BUFFER,q1);const a=gl.getAttribLocation(P1,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.uniform4fv(u1.U,fr);gl.uniform1f(u1.p,o.p);gl.uniform1f(u1.f,o.f);{const s=SW(),c=new Float32Array(16);if(s&&!s.off())s.seen().slice(0,4).forEach((r,i)=>c.set([...page1(r[0],r[1]),...page1(r[2],r[3])],i*4));gl.uniform4fv(u1.C,c)}
+  tx.forEach((t,i)=>{if(!i&&!o.p)return;gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(X,t);gl.uniform4fv(u1.B,R[i]);gl.uniform1i(u1.T,i);gl.uniform1f(u1.m,i);gl.drawArrays(gl.TRIANGLE_STRIP,i*4,4)});
   if(o.p>0){gl.useProgram(P2);gl.bindBuffer(gl.ARRAY_BUFFER,q2);const x=gl.getAttribLocation(P2,'a'),y=gl.getAttribLocation(P2,'b');gl.enableVertexAttribArray(x);gl.enableVertexAttribArray(y);gl.vertexAttribPointer(x,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(y,4,gl.FLOAT,false,32,16);gl.uniform4fv(u2.U,fr);gl.uniform1f(u2.p,o.p);gl.uniform1f(u2.z,o.w);gl.drawArrays(gl.POINTS,0,N)}};
+ // the sheet with the old ground lies under this canvas: whole until the change begins, then only around the canvas (the camera may still be on its way), and it goes as the change ends
+ let gk='';const ground=()=>{const p=o.ready?o.p:0,a=p>0?1-Math.min(1,Math.max(0,(p-.55)/.4)):1,x=v=>((v-BR[0])/BR[2]*100).toFixed(3)+'%',y=v=>((v-BR[1])/BR[3]*100).toFixed(3)+'%',c=p>0&&p<1&&fr?[x(fr[0]),x(fr[0]+fr[2]),y(fr[1]),y(fr[1]+fr[3])]:null,k=a.toFixed(3)+c;if(k===gk)return;gk=k;const S=sheet_.style;S.setProperty('--bo',a.toFixed(3));S.setProperty('--bc',c?`polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${c[0]} ${c[2]},${c[1]} ${c[2]},${c[1]} ${c[3]},${c[0]} ${c[3]},${c[0]} ${c[2]})`:'none')};
  // step 0 solid, 1 dashed, 2 and 3 the bench; walking back up runs the dust home again
- let calm=null;const rest=(i,p,f)=>{const c=o.p===p&&o.f===f&&p===0;if(c!==calm)sheet_.classList.toggle('rest',calm=c)};
+ let calm=null;const rest=(i,p,f)=>{ground();const c=o.p===p&&o.f===f&&p===0;if(c!==calm)sheet_.classList.toggle('rest',calm=c)};
  o.step=(dt,i,jump)=>{const p=i>1?1:0,f=i>0?1:0;if(o.p===p&&o.f===f)return rest(i,p,f);if(jump){o.p=p;o.f=f}else{o.p=p?Math.min(1,o.p+dt/(i>2?1.2:2.9)):Math.max(0,o.p-dt/1.3);o.f=f?Math.min(1,o.f+dt/.9):Math.max(0,o.f-dt/.7)}if(o.ready)o.draw();rest(i,p,f);const s=SW();if(s&&still)s.turn()};
  o.dispose=()=>{o.gone=true;o.ready=false;jobs.forEach(j=>j.stop());sheet_.classList.remove('live4','rest');cv.remove();const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()};return o}
 const cl_=v=>Math.max(0,Math.min(1,v)),small_=()=>matchMedia('(max-width:820px),(max-aspect-ratio:1/1)').matches;
